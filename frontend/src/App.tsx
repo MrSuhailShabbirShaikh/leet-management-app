@@ -155,7 +155,7 @@ export function App() {
                   >
                     <div>
                       <div>👑 Fleet Owner Dashboard</div>
-                      <div className="text-[11px] font-normal opacity-90">NS tours &amp; travels</div>
+                      <div className="text-[11px] font-normal opacity-90">NS tours &amp; travels (Naveed Sayyad)</div>
                     </div>
                     <span>Open →</span>
                   </button>
@@ -165,7 +165,7 @@ export function App() {
                     className="w-full p-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-left shadow-sm flex items-center justify-between"
                   >
                     <div>
-                      <div>🚛 Ramesh Patil (Company Driver)</div>
+                      <div>🚛 Imran Shaikh (Company Driver)</div>
                       <div className="text-[11px] font-normal opacity-90">All 6 Cards Enabled</div>
                     </div>
                     <span>Open →</span>
@@ -176,7 +176,7 @@ export function App() {
                     className="w-full p-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-left shadow-sm flex items-center justify-between"
                   >
                     <div>
-                      <div>🚗 Suresh Deshmukh (Attached)</div>
+                      <div>🚗 Farhan Ansari (Attached)</div>
                       <div className="text-[11px] font-normal opacity-90">Monthly Pay Only</div>
                     </div>
                     <span>Open →</span>
@@ -187,7 +187,7 @@ export function App() {
                     className="w-full p-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-left shadow-sm flex items-center justify-between"
                   >
                     <div>
-                      <div>🛣️ Mahesh Shinde (Attached)</div>
+                      <div>🛣️ Tariq Qureshi (Attached)</div>
                       <div className="text-[11px] font-normal opacity-90">Fuel + FASTag Toll + Pay</div>
                     </div>
                     <span>Open →</span>
@@ -260,7 +260,7 @@ export function App() {
               onClick={() => quickSwitchRole('DRIVER_FULL')}
               className="w-full px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold text-left flex justify-between"
             >
-              <span>🚛 Driver (Ramesh)</span>
+              <span>🚛 Driver (Imran)</span>
               <span>→</span>
             </button>
             <button

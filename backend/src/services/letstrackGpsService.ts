@@ -247,7 +247,7 @@ export class LetsTrackGpsService {
             driver_name:
               realRecord.DriverName ||
               assignedDriver?.full_name ||
-              'Ramesh Patil (Live GPS Assigned)',
+              'Imran Shaikh (Live GPS Assigned)',
             driver_phone:
               realRecord.DriverNumber || assignedDriver?.phone_number || '9876543210',
             gps_device_imei: String(realRecord.IMEI || '863014538459092'),

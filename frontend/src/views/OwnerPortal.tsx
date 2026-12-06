@@ -1374,7 +1374,7 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                         type="text"
                         value={cName}
                         onChange={(e) => setCName(e.target.value)}
-                        placeholder="e.g. Ganesh More"
+                        placeholder="e.g. Zaid Shaikh"
                         className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300"
                         required
                       />

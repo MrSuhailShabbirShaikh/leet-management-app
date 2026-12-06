@@ -34,10 +34,10 @@ An installable **Progressive Web App (PWA)** for **Android & iOS** designed to b
 | Role | Credentials | What You Will See |
 | :--- | :--- | :--- |
 | **SaaS Super Admin (You)** | Email: `admin@fleetcare.in` / Pass: `admin123` | View all registered Fleet Companies, their 11-tab Google Sheets, and send/share sheets on demand |
-| **Fleet Owner** | Email: `owner@fleet.in` / Pass: `owner123` | Full Owner Dashboard (`Shree Sai Travels Mumbai`): Live Voice/Card Chat Inbox, Contract Feature Checkboxes, Mileage, ₹500 Rule, 10th Settlements & Google Sheet Access |
-| **Company Driver (All 6 Cards)** | Phone: `9876543210` / PIN: `1234` | `Ramesh Patil` (`MH-12-AB-1234`) — Sees all 6 Quick Action Cards + Live Voice/Card Chat |
-| **Attached Owner #1 (Monthly Pay Only)** | Phone: `9876543211` / PIN: `1234` | `Suresh Deshmukh` (`MH-14-XY-9988`) — **No Fuel & No Maintenance cards!** Only sees Monthly Pay/Advance, Vehicle Papers & Chat |
-| **Attached Owner #2 (Fuel + Toll + Pay)** | Phone: `9876543212` / PIN: `1234` | `Mahesh Shinde` (`MH-04-CD-5566`) — Sees Fuel Card, FASTag Toll Card, Monthly Pay/Advance & Emergency (No Maintenance) |
+| **Fleet Owner** | Email: `owner@fleet.in` / Pass: `owner123` | Full Owner Dashboard (`NS tours & travels` — `Naveed Sayyad`): Live Voice/Card Chat Inbox, Contract Feature Checkboxes, Mileage, ₹500 Rule, 10th Settlements & Google Sheet Access |
+| **Company Driver (All 6 Cards)** | Phone: `9876543210` / PIN: `1234` | `Imran Shaikh` (`MH-12-AB-1234`) — Sees all 6 Quick Action Cards + Live Voice/Card Chat |
+| **Attached Owner #1 (Monthly Pay Only)** | Phone: `9876543211` / PIN: `1234` | `Farhan Ansari` (`MH-14-XY-9988`) — **No Fuel & No Maintenance cards!** Only sees Monthly Pay/Advance, Vehicle Papers & Chat |
+| **Attached Owner #2 (Fuel + Toll + Pay)** | Phone: `9876543212` / PIN: `1234` | `Tariq Qureshi` (`MH-04-CD-5566`) — Sees Fuel Card, FASTag Toll Card, Monthly Pay/Advance & Emergency (No Maintenance) |
 
 ---
 

@@ -694,7 +694,7 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
                   type="text"
                   value={newOwnerName}
                   onChange={(e) => setNewOwnerName(e.target.value)}
-                  placeholder="Amit Sharma"
+                  placeholder="Naveed Sayyad"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"
                   required
                 />

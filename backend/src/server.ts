@@ -78,28 +78,28 @@ async function startServer() {
     },
     fleet_owner: {
       role: 'FLEET_OWNER',
-      label: 'Fleet Owner — NS tours & travels',
+      label: 'Fleet Owner — NS tours & travels (Naveed Sayyad)',
       email: 'owner@fleet.in',
       password: 'owner123',
       description: 'Full Owner Dashboard: Live Voice/Card Chat, Contract Feature Toggles, Mileage, Maintenance & 10th Settlements.',
     },
     drivers_and_attached: [
       {
-        label: 'Ramesh Patil — Company Driver (All 6 Cards ON)',
+        label: 'Imran Shaikh — Company Driver (All 6 Cards ON)',
         phone: '9876543210',
         pin: '1234',
         vehicle: 'MH-12-AB-1234 (Ertiga CNG)',
         contract: 'Fuel + Maintenance (₹500 rule) + Emergency + Salary/Advance + FASTag Toll + Documents',
       },
       {
-        label: 'Suresh Deshmukh — Attached Owner (Monthly Pay Only)',
+        label: 'Farhan Ansari — Attached Owner (Monthly Pay Only)',
         phone: '9876543211',
         pin: '1234',
         vehicle: 'MH-14-XY-9988 (Innova Crysta)',
         contract: 'NO Fuel & NO Maintenance cards — Only Monthly Pay/Advance, Documents & Voice/Text Chat',
       },
       {
-        label: 'Mahesh Shinde — Attached Owner (Company Fuel + Toll + Monthly Pay)',
+        label: 'Tariq Qureshi — Attached Owner (Company Fuel + Toll + Monthly Pay)',
         phone: '9876543212',
         pin: '1234',
         vehicle: 'MH-04-CD-5566 (Dzire CNG)',

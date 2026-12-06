@@ -388,7 +388,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       type="text"
                       value={regOwnerName}
                       onChange={(e) => setRegOwnerName(e.target.value)}
-                      placeholder="Rohan Kulkarni"
+                      placeholder="Naveed Sayyad"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
                       required
                     />
@@ -492,7 +492,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       className="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 font-bold text-left flex items-center justify-between"
                     >
                       <div>
-                        <div>👑 Owner #1: NS tours &amp; travels (Vikram Deshmukh)</div>
+                        <div>👑 Owner #1: NS tours &amp; travels (Naveed Sayyad)</div>
                         <div className="text-[10px] font-normal text-emerald-700">
                           owner@fleet.in • 6 Cars • 6 Drivers &amp; Attached Contracts
                         </div>
@@ -505,7 +505,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       className="w-full p-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-950 font-bold text-left flex items-center justify-between"
                     >
                       <div>
-                        <div>🏢 Owner #2: Metro Corporate Cabs Pune (Rohan Kulkarni)</div>
+                        <div>🏢 Owner #2: Metro Corporate Cabs Pune (Aamir Patel)</div>
                         <div className="text-[10px] font-normal text-teal-700">
                           metro@cabs.in • Separate 11-Tab Company Sheet (CMP-0002)
                         </div>
@@ -538,7 +538,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       onClick={() => handleDriverLogin(undefined, '9876543210', '1234')}
                       className="p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-950 font-bold text-left"
                     >
-                      <div>🚛 Ramesh Patil (Company Driver)</div>
+                      <div>🚛 Imran Shaikh (Company Driver)</div>
                       <div className="text-[10px] font-normal text-blue-700">
                         9876543210 • All 6 Buttons ON (Fuel, Repair, Pay, Toll, Papers)
                       </div>
@@ -548,7 +548,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       onClick={() => handleDriverLogin(undefined, '9876543211', '1234')}
                       className="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 font-bold text-left"
                     >
-                      <div>🚗 Suresh (Attached — Pay Only)</div>
+                      <div>🚗 Farhan (Attached — Pay Only)</div>
                       <div className="text-[10px] font-normal text-amber-800">
                         9876543211 • NO Fuel &amp; NO Repair buttons (Only Monthly Pay)
                       </div>
@@ -558,7 +558,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       onClick={() => handleDriverLogin(undefined, '9876543212', '1234')}
                       className="p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 font-bold text-left"
                     >
-                      <div>🛣️ Mahesh (Attached — Fuel + Toll)</div>
+                      <div>🛣️ Tariq (Attached — Fuel + Toll)</div>
                       <div className="text-[10px] font-normal text-purple-700">
                         9876543212 • Gets Company Fuel + FASTag Toll + Monthly Pay
                       </div>
@@ -568,7 +568,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       onClick={() => handleDriverLogin(undefined, '9876543214', '1234')}
                       className="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-950 font-bold text-left"
                     >
-                      <div>⛽ Ganesh (Attached — Fuel + Pay)</div>
+                      <div>⛽ Zaid (Attached — Fuel + Pay)</div>
                       <div className="text-[10px] font-normal text-indigo-700">
                         9876543214 • Gets Company Fuel + Monthly Pay (No Toll/Repair)
                       </div>

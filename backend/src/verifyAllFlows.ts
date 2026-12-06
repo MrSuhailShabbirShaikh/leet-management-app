@@ -15,17 +15,17 @@ async function verify() {
   const cmp1 = tenantsBefore[0];
   console.log(`✅ 1. Demo Company Verified: ${cmp1.company_name} (${cmp1.company_id}) -> Sheet: ${cmp1.spreadsheet_id}`);
 
-  // 2. Verify Attached Owner #1 (Suresh Deshmukh — Monthly Pay Only, No Fuel/Maintenance)
-  const sureshLookup = sheetsService.findDriverByPhone('9876543211');
-  assert.ok(sureshLookup, 'Suresh Deshmukh lookup by phone should succeed');
-  const suresh = engine.normalizeUserContract(sureshLookup.driverRecord);
-  assert.strictEqual(suresh.enable_fuel_card, false, 'Suresh fuel card must be FALSE');
-  assert.strictEqual(suresh.enable_maintenance_card, false, 'Suresh maintenance card must be FALSE');
-  assert.strictEqual(suresh.enable_salary_settlement_card, true, 'Suresh salary card must be TRUE');
+  // 2. Verify Attached Owner #1 (Farhan Ansari — Monthly Pay Only, No Fuel/Maintenance)
+  const farhanLookup = sheetsService.findDriverByPhone('9876543211');
+  assert.ok(farhanLookup, 'Farhan Ansari lookup by phone should succeed');
+  const farhan = engine.normalizeUserContract(farhanLookup.driverRecord);
+  assert.strictEqual(farhan.enable_fuel_card, false, 'Farhan fuel card must be FALSE');
+  assert.strictEqual(farhan.enable_maintenance_card, false, 'Farhan maintenance card must be FALSE');
+  assert.strictEqual(farhan.enable_salary_settlement_card, true, 'Farhan salary card must be TRUE');
 
   let blockedFuel = false;
   try {
-    engine.submitFuelRequest(cmp1.company_id, suresh.user_id, {
+    engine.submitFuelRequest(cmp1.company_id, farhan.user_id, {
       odometer_km: 83000,
       litres_or_kg: 20,
       requested_amount: 1800,
@@ -36,28 +36,28 @@ async function verify() {
   assert.strictEqual(blockedFuel, true, 'Attached Owner without fuel contract must be blocked from submitting fuel requests');
   console.log('✅ 2. Dynamic Contract Enforcement Verified (Monthly-Pay-Only Attached Owner blocked from Fuel/Maintenance)');
 
-  // 3. Verify Attached Owner #2 (Mahesh Shinde — Company Fuel + FASTag Toll + Monthly Pay)
-  const maheshLookup = sheetsService.findDriverByPhone('9876543212');
-  assert.ok(maheshLookup, 'Mahesh Shinde lookup by phone should succeed');
-  const mahesh = engine.normalizeUserContract(maheshLookup.driverRecord);
-  assert.strictEqual(mahesh.enable_fuel_card, true);
-  assert.strictEqual(mahesh.enable_fastag_toll_card, true);
+  // 3. Verify Attached Owner #2 (Tariq Qureshi — Company Fuel + FASTag Toll + Monthly Pay)
+  const tariqLookup = sheetsService.findDriverByPhone('9876543212');
+  assert.ok(tariqLookup, 'Tariq Qureshi lookup by phone should succeed');
+  const tariq = engine.normalizeUserContract(tariqLookup.driverRecord);
+  assert.strictEqual(tariq.enable_fuel_card, true);
+  assert.strictEqual(tariq.enable_fastag_toll_card, true);
 
-  const tollRecord = engine.submitFastagToll(cmp1.company_id, mahesh.user_id, {
+  const tollRecord = engine.submitFastagToll(cmp1.company_id, tariq.user_id, {
     toll_plaza_name: 'Talegaon Toll Plaza',
     trip_route: 'Pune to Mumbai',
     amount: 240,
   });
-  assert.ok(tollRecord.toll_id, 'Mahesh FASTag Toll claim should succeed');
+  assert.ok(tollRecord.toll_id, 'Tariq FASTag Toll claim should succeed');
   console.log(`✅ 3. Custom Attached Contract (Fuel + Toll + Monthly Pay) Verified: Created ${tollRecord.toll_id}`);
 
   // 4. Verify Voice Note Upload & Chat Card Approval Flow
   const dummyVoiceDataUrl = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
   const voiceMsg = engine.postChatMessage(cmp1.company_id, {
     thread_user_id: 'USR-001',
-    thread_user_name: 'Ramesh Patil',
+    thread_user_name: 'Imran Shaikh',
     sender_role: 'DRIVER',
-    sender_name: 'Ramesh Patil',
+    sender_name: 'Imran Shaikh',
     message_type: 'VOICE_NOTE',
     text_content: '🎤 Voice Note (4s)',
     media_data_url: dummyVoiceDataUrl,

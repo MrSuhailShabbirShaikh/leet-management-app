@@ -653,7 +653,7 @@ export class MultiTenantSheetsService {
 
     const { tenant, workbook } = await this.provisionNewCompanyWorkbook({
       company_name: 'NS tours & travels',
-      owner_name: 'Vikram Deshmukh',
+      owner_name: 'Naveed Sayyad',
       owner_email: 'owner@fleet.in',
       owner_phone: '9820098200',
       password_hash: 'owner123',
@@ -688,7 +688,7 @@ export class MultiTenantSheetsService {
         fuel_type: 'DIESEL',
         current_odometer: 82400,
         expected_kmpl: 12,
-        attached_owner_name: 'Suresh Deshmukh',
+        attached_owner_name: 'Farhan Ansari',
         attached_owner_phone: '9876543211',
         status: 'ACTIVE',
         created_at: now,
@@ -702,7 +702,7 @@ export class MultiTenantSheetsService {
         fuel_type: 'CNG',
         current_odometer: 61350,
         expected_kmpl: 20,
-        attached_owner_name: 'Mahesh Shinde',
+        attached_owner_name: 'Tariq Qureshi',
         attached_owner_phone: '9876543212',
         status: 'ACTIVE',
         created_at: now,
@@ -730,7 +730,7 @@ export class MultiTenantSheetsService {
         fuel_type: 'CNG',
         current_odometer: 28900,
         expected_kmpl: 19,
-        attached_owner_name: 'Ganesh More',
+        attached_owner_name: 'Zaid Shaikh',
         attached_owner_phone: '9876543214',
         status: 'ACTIVE',
         created_at: now,
@@ -744,7 +744,7 @@ export class MultiTenantSheetsService {
         fuel_type: 'DIESEL',
         current_odometer: 94200,
         expected_kmpl: 9,
-        attached_owner_name: 'Prakash Pawar',
+        attached_owner_name: 'Yusuf Mulla',
         attached_owner_phone: '9876543215',
         status: 'ACTIVE',
         created_at: now,
@@ -755,7 +755,7 @@ export class MultiTenantSheetsService {
     const users = [
       {
         user_id: 'USR-001',
-        full_name: 'Ramesh Patil (Company Driver)',
+        full_name: 'Imran Shaikh (Company Driver)',
         phone_number: '9876543210',
         pin_code: '1234',
         role_type: 'COMPANY_DRIVER' as const,
@@ -771,7 +771,7 @@ export class MultiTenantSheetsService {
       },
       {
         user_id: 'USR-002',
-        full_name: 'Suresh Deshmukh (Attached — Monthly Pay Only)',
+        full_name: 'Farhan Ansari (Attached — Monthly Pay Only)',
         phone_number: '9876543211',
         pin_code: '1234',
         role_type: 'ATTACHED_VEHICLE_OWNER' as const,
@@ -787,7 +787,7 @@ export class MultiTenantSheetsService {
       },
       {
         user_id: 'USR-003',
-        full_name: 'Mahesh Shinde (Attached — Fuel + Toll + Monthly Pay)',
+        full_name: 'Tariq Qureshi (Attached — Fuel + Toll + Monthly Pay)',
         phone_number: '9876543212',
         pin_code: '1234',
         role_type: 'ATTACHED_VEHICLE_OWNER' as const,
@@ -804,7 +804,7 @@ export class MultiTenantSheetsService {
       },
       {
         user_id: 'USR-004',
-        full_name: 'Santosh Jadhav (Company Driver — All 6 Cards)',
+        full_name: 'Irfan Siddiqui (Company Driver — All 6 Cards)',
         phone_number: '9876543213',
         pin_code: '1234',
         role_type: 'COMPANY_DRIVER' as const,
@@ -821,7 +821,7 @@ export class MultiTenantSheetsService {
       },
       {
         user_id: 'USR-005',
-        full_name: 'Ganesh More (Attached — Company Fuel + Monthly Pay)',
+        full_name: 'Zaid Shaikh (Attached — Company Fuel + Monthly Pay)',
         phone_number: '9876543214',
         pin_code: '1234',
         role_type: 'ATTACHED_VEHICLE_OWNER' as const,
@@ -838,7 +838,7 @@ export class MultiTenantSheetsService {
       },
       {
         user_id: 'USR-006',
-        full_name: 'Prakash Pawar (Attached Bus — All 6 Cards Enabled)',
+        full_name: 'Yusuf Mulla (Attached Bus — All 6 Cards Enabled)',
         phone_number: '9876543215',
         pin_code: '1234',
         role_type: 'ATTACHED_VEHICLE_OWNER' as const,
@@ -875,7 +875,7 @@ export class MultiTenantSheetsService {
       {
         fuel_id: 'FUEL-1001',
         user_id: 'USR-001',
-        user_name: 'Ramesh Patil (Company Driver)',
+        user_name: 'Imran Shaikh (Company Driver)',
         vehicle_id: 'VEH-101',
         registration_no: 'MH-12-AB-1234',
         fuel_type: 'CNG',
@@ -897,7 +897,7 @@ export class MultiTenantSheetsService {
       {
         fuel_id: 'FUEL-1002',
         user_id: 'USR-003',
-        user_name: 'Mahesh Shinde (Attached — Fuel + Toll + Monthly Pay)',
+        user_name: 'Tariq Qureshi (Attached — Fuel + Toll + Monthly Pay)',
         vehicle_id: 'VEH-103',
         registration_no: 'MH-04-CD-5566',
         fuel_type: 'CNG',
@@ -923,7 +923,7 @@ export class MultiTenantSheetsService {
       {
         ticket_id: 'MNT-2001',
         user_id: 'USR-001',
-        user_name: 'Ramesh Patil (Company Driver)',
+        user_name: 'Imran Shaikh (Company Driver)',
         vehicle_id: 'VEH-101',
         registration_no: 'MH-12-AB-1234',
         category: 'Wiper Blade & Coolant Top-up',
@@ -940,7 +940,7 @@ export class MultiTenantSheetsService {
       {
         ticket_id: 'MNT-2002',
         user_id: 'USR-001',
-        user_name: 'Ramesh Patil (Company Driver)',
+        user_name: 'Imran Shaikh (Company Driver)',
         vehicle_id: 'VEH-101',
         registration_no: 'MH-12-AB-1234',
         category: 'Brake Pad Replacement',
@@ -961,7 +961,7 @@ export class MultiTenantSheetsService {
       {
         toll_id: 'TOLL-3001',
         user_id: 'USR-003',
-        user_name: 'Mahesh Shinde (Attached — Fuel + Toll + Monthly Pay)',
+        user_name: 'Tariq Qureshi (Attached — Fuel + Toll + Monthly Pay)',
         vehicle_id: 'VEH-103',
         registration_no: 'MH-04-CD-5566',
         toll_plaza_name: 'Khalapur Toll Plaza (Mumbai-Pune Exp)',
@@ -979,7 +979,7 @@ export class MultiTenantSheetsService {
       {
         advance_id: 'ADV-4001',
         user_id: 'USR-001',
-        user_name: 'Ramesh Patil (Company Driver)',
+        user_name: 'Imran Shaikh (Company Driver)',
         role_type: 'COMPANY_DRIVER',
         month_key: currentMonth,
         requested_amount: 3000,
@@ -1041,9 +1041,9 @@ export class MultiTenantSheetsService {
       {
         message_id: 'MSG-9001',
         thread_user_id: 'USR-001',
-        thread_user_name: 'Ramesh Patil (Company Driver)',
+        thread_user_name: 'Imran Shaikh (Company Driver)',
         sender_role: 'DRIVER',
-        sender_name: 'Ramesh Patil',
+        sender_name: 'Imran Shaikh',
         message_type: 'ACTION_CARD',
         text_content: '⛽ Fuel Request submitted for MH-12-AB-1234: ₹1,305 (14.5 kg CNG @ 45,210 km)',
         media_url: '',
@@ -1061,9 +1061,9 @@ export class MultiTenantSheetsService {
       {
         message_id: 'MSG-9002',
         thread_user_id: 'USR-001',
-        thread_user_name: 'Ramesh Patil (Company Driver)',
+        thread_user_name: 'Imran Shaikh (Company Driver)',
         sender_role: 'DRIVER',
-        sender_name: 'Ramesh Patil',
+        sender_name: 'Imran Shaikh',
         message_type: 'ACTION_CARD',
         text_content: '🔧 Maintenance Request #MNT-2002: Brake Pad Replacement (₹2,450)',
         media_url: '',
@@ -1081,9 +1081,9 @@ export class MultiTenantSheetsService {
       {
         message_id: 'MSG-9003',
         thread_user_id: 'USR-002',
-        thread_user_name: 'Suresh Deshmukh (Attached — Monthly Pay Only)',
+        thread_user_name: 'Farhan Ansari (Attached — Monthly Pay Only)',
         sender_role: 'DRIVER',
-        sender_name: 'Suresh Deshmukh',
+        sender_name: 'Farhan Ansari',
         message_type: 'TEXT',
         text_content: 'नमस्ते सर, आज पुणे एयरपोर्ट ड्यूटी समय पर पूरी हो गई है। (Monthly Contract Vehicle MH-14-XY-9988)',
         media_url: '',
@@ -1096,9 +1096,9 @@ export class MultiTenantSheetsService {
       {
         message_id: 'MSG-9004',
         thread_user_id: 'USR-003',
-        thread_user_name: 'Mahesh Shinde (Attached — Fuel + Toll + Monthly Pay)',
+        thread_user_name: 'Tariq Qureshi (Attached — Fuel + Toll + Monthly Pay)',
         sender_role: 'DRIVER',
-        sender_name: 'Mahesh Shinde',
+        sender_name: 'Tariq Qureshi',
         message_type: 'ACTION_CARD',
         text_content: '🛣️ FASTag Toll Logged: ₹320 at Khalapur Toll Plaza',
         media_url: '',
@@ -1122,7 +1122,7 @@ export class MultiTenantSheetsService {
     // =========================================================================
     const { tenant: tenant2, workbook: wb2 } = await this.provisionNewCompanyWorkbook({
       company_name: 'Metro Corporate Cabs Pune',
-      owner_name: 'Rohan Kulkarni',
+      owner_name: 'Aamir Patel',
       owner_email: 'metro@cabs.in',
       owner_phone: '9823011223',
       password_hash: 'owner123',
@@ -1154,7 +1154,7 @@ export class MultiTenantSheetsService {
         fuel_type: 'CNG',
         current_odometer: 67800,
         expected_kmpl: 18,
-        attached_owner_name: 'Vikas Chavan',
+        attached_owner_name: 'Asif Tamboli',
         attached_owner_phone: '9876543221',
         status: 'ACTIVE',
         created_at: now,
@@ -1164,7 +1164,7 @@ export class MultiTenantSheetsService {
     const users2 = [
       {
         user_id: 'USR-201',
-        full_name: 'Amit Kale (Company Driver — Pune IT Park)',
+        full_name: 'Bilal Kazi (Company Driver — Pune IT Park)',
         phone_number: '9876543220',
         pin_code: '1234',
         role_type: 'COMPANY_DRIVER' as const,
@@ -1181,7 +1181,7 @@ export class MultiTenantSheetsService {
       },
       {
         user_id: 'USR-202',
-        full_name: 'Vikas Chavan (Attached — Monthly Pay Only)',
+        full_name: 'Asif Tamboli (Attached — Monthly Pay Only)',
         phone_number: '9876543221',
         pin_code: '1234',
         role_type: 'ATTACHED_VEHICLE_OWNER' as const,
@@ -1214,9 +1214,9 @@ export class MultiTenantSheetsService {
       {
         message_id: 'MSG-9201',
         thread_user_id: 'USR-201',
-        thread_user_name: 'Amit Kale (Company Driver — Pune IT Park)',
+        thread_user_name: 'Bilal Kazi (Company Driver — Pune IT Park)',
         sender_role: 'DRIVER',
-        sender_name: 'Amit Kale',
+        sender_name: 'Bilal Kazi',
         message_type: 'TEXT',
         text_content: 'सर, हिंजवडी फेज ३ ची सकाळची ट्रिप पूर्ण झाली आहे.',
         media_url: '',
@@ -1264,7 +1264,7 @@ export class MultiTenantSheetsService {
     const users3 = [
       {
         user_id: 'USR-301',
-        full_name: 'Deepak Sawant (Airport T2 Driver)',
+        full_name: 'Danish Mirza (Airport T2 Driver)',
         phone_number: '9876543230',
         pin_code: '1234',
         role_type: 'COMPANY_DRIVER' as const,
@@ -1358,7 +1358,44 @@ export class MultiTenantSheetsService {
             workbook.tabs[tabDef.title] = parsedRows;
           }
 
+          // One-time automatic migration of legacy demo names in restored Google Sheet rows
+          const legacyNameMap: [string, string][] = [
+            ['Vikram Deshmukh', 'Naveed Sayyad'],
+            ['Ramesh Patil', 'Imran Shaikh'],
+            ['Suresh Deshmukh', 'Farhan Ansari'],
+            ['Mahesh Shinde', 'Tariq Qureshi'],
+            ['Santosh Jadhav', 'Irfan Siddiqui'],
+            ['Ganesh More', 'Zaid Shaikh'],
+            ['Prakash Pawar', 'Yusuf Mulla'],
+            ['Rohan Kulkarni', 'Aamir Patel'],
+            ['Amit Kale', 'Bilal Kazi'],
+            ['Vikas Chavan', 'Asif Tamboli'],
+            ['Deepak Sawant', 'Danish Mirza'],
+          ];
+          const migratedTabs: string[] = [];
+          for (const tabName of Object.keys(workbook.tabs)) {
+            let tabChanged = false;
+            for (const row of workbook.tabs[tabName] || []) {
+              for (const key of Object.keys(row)) {
+                if (typeof row[key] === 'string' && row[key]) {
+                  let val = row[key];
+                  for (const [oldName, newName] of legacyNameMap) {
+                    if (val.includes(oldName)) {
+                      val = val.split(oldName).join(newName);
+                      tabChanged = true;
+                    }
+                  }
+                  row[key] = val;
+                }
+              }
+            }
+            if (tabChanged) migratedTabs.push(tabName);
+          }
+
           if (tenant) {
+            if (tenant.owner_name === 'Vikram Deshmukh') {
+              tenant.owner_name = 'Naveed Sayyad';
+            }
             tenant.spreadsheet_id = cleanedId;
             tenant.spreadsheet_url = `https://docs.google.com/spreadsheets/d/${cleanedId}/edit`;
             tenant.provisioning_mode = 'DEDICATED_GOOGLE_SHEET';
@@ -1366,6 +1403,12 @@ export class MultiTenantSheetsService {
           workbook.spreadsheet_id = cleanedId;
           workbook.spreadsheet_url = `https://docs.google.com/spreadsheets/d/${cleanedId}/edit`;
           this.saveCompanyWorkbook(companyId, workbook);
+          for (const tabName of migratedTabs) {
+            await this.syncCompanyTabToGoogleSheetAsync(companyId, tabName);
+          }
+          if (migratedTabs.length > 0) {
+            console.log(`🔄 Migrated legacy demo names in Google Sheet tabs: ${migratedTabs.join(', ')}`);
+          }
 
           // Refresh Driver Directory Index from restored Driver_And_Contract_Master
           for (const u of workbook.tabs['Driver_And_Contract_Master'] || []) {
