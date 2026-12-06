@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import NumberFlow from '@number-flow/react';
+import { toast as sonnerToast } from 'sonner';
 import {
   ShieldCheck,
   Building2,
@@ -49,6 +51,7 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
 
   const showToast = (msg: string) => {
     setToast(msg);
+    sonnerToast(msg);
     setTimeout(() => setToast(''), 4000);
   };
 
@@ -221,8 +224,8 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
             <div>
               <div className="text-xs font-bold text-slate-500">🏢 Client Companies</div>
-              <div className="text-2xl font-extrabold text-slate-900 mt-0.5">
-                {kpis.total_companies || 0}
+              <div className="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">
+                <NumberFlow value={Number(kpis.total_companies || 0)} />
               </div>
               <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">
                 🟢 {kpis.active_companies || 0} Active • 🔒 {kpis.locked_companies || 0} Locked
@@ -236,8 +239,8 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
             <div>
               <div className="text-xs font-bold text-slate-500">🚛 Total Platform Fleet</div>
-              <div className="text-2xl font-extrabold text-blue-700 mt-0.5">
-                {kpis.total_vehicles || 0} Cars
+              <div className="text-2xl font-extrabold text-blue-700 mt-0.5 tabular-nums">
+                <NumberFlow value={Number(kpis.total_vehicles || 0)} /> Cars
               </div>
               <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
                 👤 {kpis.total_drivers || 0} Drivers &amp; Attached Contracts
@@ -251,8 +254,8 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
             <div>
               <div className="text-xs font-bold text-slate-500">💰 Monthly SaaS Revenue</div>
-              <div className="text-2xl font-extrabold text-emerald-700 mt-0.5">
-                ₹{Number(kpis.total_monthly_revenue_inr || 0).toLocaleString('en-IN')}/mo
+              <div className="text-2xl font-extrabold text-emerald-700 mt-0.5 tabular-nums">
+                ₹<NumberFlow value={Number(kpis.total_monthly_revenue_inr || 0)} locales="en-IN" />/mo
               </div>
               <div className="text-[11px] font-semibold text-amber-700 mt-0.5">
                 Collected: ₹{Number(kpis.collected_revenue_inr || 0).toLocaleString('en-IN')} • Due: ₹

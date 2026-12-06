@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
+import NumberFlow from '@number-flow/react';
+import { toast as sonnerToast } from 'sonner';
 import {
   Truck,
   MessageSquare,
@@ -117,6 +120,7 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
 
   const showToast = (msg: string) => {
     setToast(msg);
+    sonnerToast(msg);
     setTimeout(() => setToast(''), 4000);
   };
 
@@ -740,8 +744,8 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
           >
             <div>
               <div className="text-[11px] font-bold text-red-700">⚠️ Papers Expiring</div>
-              <div className="text-base font-extrabold text-red-600">
-                {expiringDocsCount} Alerts
+              <div className="text-base font-extrabold text-red-600 tabular-nums">
+                <NumberFlow value={expiringDocsCount} /> Alerts
               </div>
             </div>
             <AlertTriangle className="w-5 h-5 text-red-500" />
@@ -756,27 +760,35 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
             const Icon = item.icon;
             const active = activeTab === item.id;
             return (
-              <button
+              <motion.button
                 key={item.id}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setActiveTab(item.id)}
-                className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 border ${
+                className={`relative py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 border ${
                   active
-                    ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm'
+                    ? 'border-emerald-600 text-white'
                     : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span className="truncate">{item.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="owner-active-tab"
+                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                    className="absolute inset-0 rounded-xl bg-emerald-600 shadow-sm"
+                  />
+                )}
+                <Icon className="w-4 h-4 shrink-0 relative z-10" />
+                <span className="truncate relative z-10">{item.label}</span>
                 {item.badge !== undefined && item.badge > 0 && (
                   <span
-                    className={`px-2 py-0.5 rounded-full text-xs font-extrabold ${
+                    className={`relative z-10 px-2 py-0.5 rounded-full text-xs font-extrabold tabular-nums ${
                       active ? 'bg-white text-emerald-700' : 'bg-amber-200 text-amber-900'
                     }`}
                   >
                     {item.badge}
                   </span>
                 )}
-              </button>
+              </motion.button>
             );
           })}
         </div>

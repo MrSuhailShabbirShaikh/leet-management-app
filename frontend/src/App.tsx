@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Layers, X, Columns, Maximize2 } from 'lucide-react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { Toaster } from 'sonner';
 import { getSavedSession, clearSession, apiFetch, saveSession } from './api';
 import { AuthPortal } from './views/AuthPortal';
 import { DriverPortal } from './views/DriverPortal';
@@ -80,7 +82,9 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <MotionConfig reducedMotion="user">
+      <Toaster position="top-center" richColors closeButton />
+      <div className="min-h-screen flex flex-col bg-[var(--surface-canvas)]">
       {/* God-Mode Return Banner when Super Admin Impersonates an Owner or Driver */}
       {session?.impersonated_by_super_admin && (
         <div className="bg-gradient-to-r from-rose-600 via-amber-600 to-rose-600 text-white px-4 py-2 text-xs font-extrabold flex items-center justify-between shadow-md z-50">
@@ -229,15 +233,29 @@ export function App() {
           )}
 
           {session?.role === 'SUPER_ADMIN' && (
-            <SuperAdminPortal onLogout={handleLogout} />
+            <SuperAdminPortal
+              onLogout={handleLogout}
+              onImpersonateSession={(newSess) => {
+                saveSession(newSess.token, newSess);
+                setSession(newSess);
+              }}
+            />
           )}
         </div>
       )}
 
       {/* Discrete Floating Role Switcher Button (Bottom-Left Corner) */}
       <div className="fixed bottom-4 left-4 z-40">
-        {switcherOpen ? (
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl p-3.5 w-64 space-y-2 text-xs">
+        <AnimatePresence mode="wait" initial={false}>
+          {switcherOpen ? (
+            <motion.div
+              key="switcher-panel"
+              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+              className="bg-white border border-slate-200 rounded-2xl shadow-2xl p-3.5 w-64 space-y-2 text-xs origin-bottom-left"
+            >
             <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
               <span className="font-extrabold text-slate-900">⚡ Switch Account View</span>
               <button
@@ -297,17 +315,20 @@ export function App() {
               <Columns className="w-3.5 h-3.5" />
               <span>{splitClientDemo ? 'Exit Split View' : 'Split-Screen Preview'}</span>
             </button>
-          </div>
+          </motion.div>
         ) : (
-          <button
+          <motion.button
+            key="switcher-trigger"
+            whileTap={{ scale: 0.96 }}
             onClick={() => setSwitcherOpen(true)}
             className="px-3.5 py-2 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white text-xs font-bold shadow-lg flex items-center gap-1.5 backdrop-blur transition"
             title="Quick Switch Role"
           >
             <Layers className="w-3.5 h-3.5 text-emerald-400" />
             <span>Switch Role</span>
-          </button>
+          </motion.button>
         )}
+        </AnimatePresence>
       </div>
 
       <PwaInstallModal
@@ -317,6 +338,7 @@ export function App() {
         onTriggerNativeInstall={handleTriggerNativeInstall}
       />
     </div>
+    </MotionConfig>
   );
 }
 
