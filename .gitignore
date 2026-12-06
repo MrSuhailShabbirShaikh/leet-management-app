@@ -1,0 +1,22 @@
+# Dependencies (matches both directories and symlinks)
+node_modules
+
+# Build outputs
+dist/
+backend/dist/
+frontend/dist/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*service-account*.json
+credentials.json
+
+# Runtime local data & uploads
+backend/data/
+
+# OS & Logs
+.DS_Store
+*.log
+npm-debug.log*
