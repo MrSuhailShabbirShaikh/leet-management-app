@@ -638,11 +638,18 @@ export class MultiTenantSheetsService {
    * so all 3 roles (Super Admin, Fleet Owner, Driver/Attached Owner) can be tested immediately.
    */
   public async ensureDemoSeed(): Promise<void> {
-    if (this.masterData.Tenants_Master.length > 0) return;
+    const existingSheetId = process.env.MASTER_SAAS_SPREADSHEET_ID || process.env.GOOGLE_SPREADSHEET_ID || '';
+    if (this.masterData.Tenants_Master.length > 0) {
+      if (existingSheetId) {
+        const firstTenant = this.masterData.Tenants_Master[0];
+        if (firstTenant) {
+          await this.hydrateOrSyncPrimarySheet(firstTenant.company_id, existingSheetId);
+        }
+      }
+      return;
+    }
 
     console.log('🌱 Seeding Demo Fleet Company (NS tours & travels) + 3 Demo Drivers/Attached Contracts...');
-
-    const existingSheetId = process.env.MASTER_SAAS_SPREADSHEET_ID || process.env.GOOGLE_SPREADSHEET_ID || '';
 
     const { tenant, workbook } = await this.provisionNewCompanyWorkbook({
       company_name: 'NS tours & travels',
@@ -1288,5 +1295,113 @@ export class MultiTenantSheetsService {
     }
     this.saveCompanyWorkbook(tenant3.company_id, wb3);
     this.saveMasterRegistry();
+
+    if (existingSheetId) {
+      await this.hydrateOrSyncPrimarySheet(tenant.company_id, existingSheetId);
+    }
+  }
+
+  /**
+   * Restores all 11 tabs from Google Sheets if the sheet already has data (survives Render restarts),
+   * or pushes the seeded 11-tab workbook into a brand-new blank Google Sheet automatically.
+   */
+  public async hydrateOrSyncPrimarySheet(companyId: string, spreadsheetId: string): Promise<void> {
+    const gClients = await getGoogleSaaSClients();
+    if (!gClients.configured || !gClients.sheets || !spreadsheetId || spreadsheetId.startsWith('sheet_')) {
+      return;
+    }
+
+    const cleanedId = spreadsheetId
+      .replace(/^https:\/\/docs\.google\.com\/spreadsheets\/d\//, '')
+      .split('/')[0]
+      .trim();
+
+    try {
+      const workbook = this.getCompanyWorkbook(companyId);
+      const tenant = this.getTenantById(companyId);
+      const meta = await gClients.sheets.spreadsheets.get({ spreadsheetId: cleanedId });
+      const existingTitles = (meta.data.sheets || []).map((s) => s.properties?.title || '');
+
+      const hasVehicleTab = existingTitles.includes('Vehicle_Master');
+      let hydratedFromCloud = false;
+
+      if (hasVehicleTab) {
+        const check = await gClients.sheets.spreadsheets.values.get({
+          spreadsheetId: cleanedId,
+          range: 'Vehicle_Master!A1:Z5',
+        });
+        const checkRows = check.data.values || [];
+        if (checkRows.length > 1) {
+          // Existing live data found in Google Sheets — restore all available tabs!
+          for (const tabDef of COMPANY_WORKBOOK_TABS) {
+            if (!existingTitles.includes(tabDef.title)) continue;
+            const res = await gClients.sheets.spreadsheets.values.get({
+              spreadsheetId: cleanedId,
+              range: `${tabDef.title}!A1:AZ2000`,
+            });
+            const values = res.data.values || [];
+            if (values.length <= 1) {
+              workbook.tabs[tabDef.title] = [];
+              continue;
+            }
+            const headers = values[0].map((h: any) => String(h).trim());
+            const parsedRows = values.slice(1).map((row: any[]) => {
+              const obj: Record<string, any> = {};
+              headers.forEach((h: string, idx: number) => {
+                const raw = row[idx] ?? '';
+                if (raw === 'true') obj[h] = true;
+                else if (raw === 'false') obj[h] = false;
+                else obj[h] = raw;
+              });
+              return obj;
+            });
+            workbook.tabs[tabDef.title] = parsedRows;
+          }
+
+          if (tenant) {
+            tenant.spreadsheet_id = cleanedId;
+            tenant.spreadsheet_url = `https://docs.google.com/spreadsheets/d/${cleanedId}/edit`;
+            tenant.provisioning_mode = 'DEDICATED_GOOGLE_SHEET';
+          }
+          workbook.spreadsheet_id = cleanedId;
+          workbook.spreadsheet_url = `https://docs.google.com/spreadsheets/d/${cleanedId}/edit`;
+          this.saveCompanyWorkbook(companyId, workbook);
+
+          // Refresh Driver Directory Index from restored Driver_And_Contract_Master
+          for (const u of workbook.tabs['Driver_And_Contract_Master'] || []) {
+            if (u.phone_number) {
+              this.upsertDriverIndex({
+                phone_number: String(u.phone_number),
+                company_id: companyId,
+                company_name: workbook.company_name,
+                user_id: String(u.user_id || ''),
+                full_name: String(u.full_name || ''),
+                role_type: (u.role_type || 'COMPANY_DRIVER') as any,
+                status: String(u.status || 'ACTIVE'),
+                updated_at: new Date().toISOString(),
+              });
+            }
+          }
+          hydratedFromCloud = true;
+          console.log(`☁️ Restored all 11 tabs for ${workbook.company_name} from Google Sheet (${cleanedId})`);
+        }
+      }
+
+      if (!hydratedFromCloud) {
+        if (tenant) {
+          tenant.spreadsheet_id = cleanedId;
+          tenant.spreadsheet_url = `https://docs.google.com/spreadsheets/d/${cleanedId}/edit`;
+          tenant.provisioning_mode = 'DEDICATED_GOOGLE_SHEET';
+        }
+        workbook.spreadsheet_id = cleanedId;
+        workbook.spreadsheet_url = `https://docs.google.com/spreadsheets/d/${cleanedId}/edit`;
+        this.saveCompanyWorkbook(companyId, workbook);
+        this.saveMasterRegistry();
+        await this.initializeGoogleSheetTabs(cleanedId, workbook);
+        console.log(`📊 Auto-initialized all 11 tabs into Google Sheet (${cleanedId})`);
+      }
+    } catch (err: any) {
+      console.warn(`⚠️ Primary Google Sheet auto-sync skipped (${cleanedId}):`, err.message);
+    }
   }
 }
