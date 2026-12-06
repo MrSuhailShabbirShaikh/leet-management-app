@@ -29,11 +29,9 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
     }
   }, [open, settlement]);
 
-  if (!settlement) return null;
-
-  const shareText = `🧾 *${companyName} — 10th Monthly Hisaab Slip*\n👤 Name: ${settlement.user_name}\n🚗 Vehicle: ${settlement.vehicle_reg}\n📅 Month: ${settlement.month_key}\n------------------------\n💵 Monthly Fixed Pay: ₹${Number(settlement.base_monthly_pay).toLocaleString('en-IN')}\n🛣️ + FASTag Toll Added: +₹${Number(settlement.approved_toll_reimbursement || 0).toLocaleString('en-IN')}\n➖ Advances Deducted: -₹${Number(settlement.approved_advances_deducted || 0).toLocaleString('en-IN')}\n------------------------\n✅ *Net Payable on 10th: ₹${Number(settlement.net_payable_on_10th).toLocaleString('en-IN')}*`;
-
   const handleCopy = () => {
+    if (!settlement) return;
+    const shareText = `🧾 *${companyName} — 10th Monthly Hisaab Slip*\n👤 Name: ${settlement.user_name}\n🚗 Vehicle: ${settlement.vehicle_reg}\n📅 Month: ${settlement.month_key}\n------------------------\n💵 Monthly Fixed Pay: ₹${Number(settlement.base_monthly_pay).toLocaleString('en-IN')}\n🛣️ + FASTag Toll Added: +₹${Number(settlement.approved_toll_reimbursement || 0).toLocaleString('en-IN')}\n➖ Advances Deducted: -₹${Number(settlement.approved_advances_deducted || 0).toLocaleString('en-IN')}\n------------------------\n✅ *Net Payable on 10th: ₹${Number(settlement.net_payable_on_10th).toLocaleString('en-IN')}*`;
     navigator.clipboard.writeText(shareText).catch(() => {});
     setCopied(true);
     toast.success('Hisaab slip copied to clipboard');
@@ -50,7 +48,7 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
       aria-labelledby="hisaab-slip-title"
       className="smart-dialog"
     >
-      <div className="p-6">
+      {settlement && <div className="p-6">
         {/* Top Voucher Header */}
         <div className="flex items-center justify-between pb-4 border-b border-dashed border-slate-300">
           <div className="flex items-center gap-2.5">
@@ -147,7 +145,7 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
             <span>Print / Save PDF</span>
           </button>
         </div>
-      </div>
+      </div>}
     </dialog>
   );
 };

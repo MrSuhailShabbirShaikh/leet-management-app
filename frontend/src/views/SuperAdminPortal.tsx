@@ -614,7 +614,7 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
                         handleGovernancePatch(
                           t.company_id,
                           { password_hash: newPass },
-                          `Reset password for ${t.owner_email} to "${newPass}"`
+                          `Reset password for ${t.owner_email}`
                         );
                         setEditingPassword({ ...editingPassword, [t.company_id]: '' });
                       }}
