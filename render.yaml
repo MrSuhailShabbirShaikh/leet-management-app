@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ns-tours-fleet-app
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix backend install --include=dev && npm --prefix backend run build
+    startCommand: cd backend && node dist/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: SUPER_ADMIN_EMAIL
+        value: admin@fleetcare.in
+      - key: SUPER_ADMIN_PASSWORD
+        value: admin123
+      - key: JWT_SECRET
+        generateValue: true
