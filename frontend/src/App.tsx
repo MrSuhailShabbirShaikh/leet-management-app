@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Layers, X, Columns, Maximize2 } from 'lucide-react';
-import { getSavedSession, clearSession, apiFetch, saveSession } from './api';
+import { getSavedSession, clearSession, apiFetch, saveSession, UNAUTHORIZED_EVENT } from './api';
 import { AuthPortal } from './views/AuthPortal';
 import { DriverPortal } from './views/DriverPortal';
 import { OwnerPortal } from './views/OwnerPortal';
@@ -31,6 +31,15 @@ export function App() {
     setDeferredPrompt(null);
     setInstallModalOpen(false);
   };
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setSession(null);
+      setSplitClientDemo(false);
+    };
+    window.addEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
+  }, []);
 
   const handleLogout = () => {
     clearSession();
