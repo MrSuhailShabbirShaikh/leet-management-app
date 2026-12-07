@@ -40,7 +40,6 @@ import {
 import { VoiceRecorderButton } from '../components/VoiceRecorderButton';
 import { HisaabSlipModal } from '../components/HisaabSlipModal';
 import { UpiAppPickerModal, UpiPaymentRequest } from '../components/UpiAppPickerModal';
-import { ProfileAvatarButton } from '../components/ProfileAvatarButton';
 import { playNotificationChime } from '../utils/sound';
 
 interface OwnerPortalProps {
@@ -710,20 +709,33 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Bar */}
       <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 sm:px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <img
-            src="/logo.png"
-            alt={tenant.company_name}
-            className="h-7 sm:h-8 w-auto object-contain shrink-0"
-          />
-          <div className="min-w-0 border-l border-slate-200 pl-2.5">
-            <h1 className="text-xs sm:text-sm font-bold tracking-tight text-slate-900 truncate">
-              {tenant.owner_name}
-            </h1>
-            <p className="text-[11px] text-slate-500 truncate">
-              ≤ ₹{autoApproveLimit} Auto-Repair · {tenant.company_name}
-            </p>
-          </div>
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          {String(tenant.company_name || '').toLowerCase().includes('ns tours') ? (
+            <div className="min-w-0">
+              <img
+                src="/ns-logo.png"
+                alt={tenant.company_name}
+                className="h-8 sm:h-9 w-auto object-contain object-left"
+              />
+              <p className="text-[11px] sm:text-xs text-slate-500 truncate mt-0.5">
+                {tenant.owner_name} · ≤ ₹{autoApproveLimit} Auto-Repair
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <Truck className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 truncate">
+                  {tenant.company_name}
+                </h1>
+                <p className="text-[11px] sm:text-xs text-slate-500 truncate">
+                  {tenant.owner_name} · ≤ ₹{autoApproveLimit} Auto-Repair
+                </p>
+              </div>
+            </>
+          )}
         </div>
 
         <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto">
@@ -744,14 +756,6 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <ProfileAvatarButton
-              name={tenant.owner_name || 'Owner'}
-              photoUrl={data.owner_photo_url}
-              onPhotoUpdated={(url) =>
-                setData((prev: any) => (prev ? { ...prev, owner_photo_url: url } : prev))
-              }
-            />
-
             <button
               onClick={() => setSettingsOpen(true)}
               className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition"

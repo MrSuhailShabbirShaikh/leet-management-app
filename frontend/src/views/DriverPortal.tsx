@@ -30,7 +30,6 @@ import {
 } from '../i18n';
 import { VoiceRecorderButton } from '../components/VoiceRecorderButton';
 import { HisaabSlipModal } from '../components/HisaabSlipModal';
-import { ProfileAvatarButton } from '../components/ProfileAvatarButton';
 import { playNotificationChime } from '../utils/sound';
 
 interface DriverPortalProps {
@@ -454,20 +453,11 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
       {/* Top App Bar */}
       <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 w-full">
         <div className="flex items-center gap-2 min-w-0 flex-1">
-          <ProfileAvatarButton
-            name={driver.full_name || 'Driver'}
-            photoUrl={driver.profile_photo_url}
-            onPhotoUpdated={(url) =>
-              setData((prev: any) =>
-                prev ? { ...prev, driver: { ...prev.driver, profile_photo_url: url } } : prev
-              )
-            }
-          />
           <div className="min-w-0">
             <img
-              src="/logo.png"
+              src="/ns-logo.png"
               alt="NS Tours & Travels"
-              className="h-5 w-auto object-contain"
+              className="h-7 sm:h-8 w-auto object-contain object-left"
             />
             <p className="text-[11px] font-medium text-slate-500 truncate mt-0.5">
               {driver.full_name}

@@ -51,20 +51,33 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
       {settlement && <div className="p-6">
         {/* Top Voucher Header */}
         <div className="flex items-center justify-between pb-4 border-b border-dashed border-slate-300">
-          <div className="flex items-center gap-3">
-            <img
-              src="/logo.png"
-              alt={companyName}
-              className="h-8 w-auto object-contain shrink-0"
-            />
-            <div>
-              <h3 id="hisaab-slip-title" className="text-sm font-bold text-slate-900">
-                {companyName}
-              </h3>
-              <p className="text-xs text-slate-500">
-                10th Monthly Hisaab Slip ({settlement.month_key})
-              </p>
-            </div>
+          <div className="flex items-center gap-2.5">
+            {String(companyName || '').toLowerCase().includes('ns tours') ? (
+              <div>
+                <img
+                  src="/ns-logo.png"
+                  alt={companyName}
+                  className="h-8 w-auto object-contain object-left"
+                />
+                <p id="hisaab-slip-title" className="text-xs text-slate-500 mt-0.5">
+                  10th Monthly Hisaab / Settlement Slip ({settlement.month_key})
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+                  <Truck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 id="hisaab-slip-title" className="text-base font-extrabold text-slate-900">
+                    {companyName}
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    10th Monthly Hisaab / Settlement Slip ({settlement.month_key})
+                  </p>
+                </div>
+              </>
+            )}
           </div>
           <button
             type="button"
