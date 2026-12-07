@@ -79,46 +79,24 @@ async function startServer() {
     workbook_tabs: COMPANY_WORKBOOK_TABS.map((t) => t.title),
   }));
 
-  // 1-Click Demo Credentials helper for easy testing of all 3 roles & contract types
-  app.get('/api/auth/demo-accounts', async () => ({
-    super_admin: {
-      role: 'SUPER_ADMIN',
-      label: 'SaaS Super Admin (You)',
-      email: SUPER_ADMIN_EMAIL,
-      password: SUPER_ADMIN_PASSWORD,
-      description: 'Manage all subscribing Fleet Companies, auto-created Google Sheets & on-demand Sheet sharing.',
-    },
-    fleet_owner: {
-      role: 'FLEET_OWNER',
-      label: 'Fleet Owner — NS tours & travels (Naveed Sayyad)',
-      email: 'owner@fleet.in',
-      password: 'owner123',
-      description: 'Full Owner Dashboard: Live Voice/Card Chat, Contract Feature Toggles, Mileage, Maintenance & 10th Settlements.',
-    },
-    drivers_and_attached: [
-      {
-        label: 'Imran Shaikh — Company Driver (All 6 Cards ON)',
-        phone: '9876543210',
-        pin: '1234',
-        vehicle: 'MH-12-AB-1234 (Ertiga CNG)',
-        contract: 'Fuel + Maintenance (₹500 rule) + Emergency + Salary/Advance + FASTag Toll + Documents',
+  // Demo credentials endpoint disabled in production so admin credentials are never exposed publicly
+  app.get('/api/auth/demo-accounts', async (_req, reply) => {
+    if (process.env.NODE_ENV !== 'development') {
+      return reply.code(404).send({ error: 'Not found' });
+    }
+    return {
+      super_admin: {
+        role: 'SUPER_ADMIN',
+        label: 'Platform Administrator',
+        email: SUPER_ADMIN_EMAIL,
       },
-      {
-        label: 'Farhan Ansari — Attached Owner (Monthly Pay Only)',
-        phone: '9876543211',
-        pin: '1234',
-        vehicle: 'MH-14-XY-9988 (Innova Crysta)',
-        contract: 'NO Fuel & NO Maintenance cards — Only Monthly Pay/Advance, Documents & Voice/Text Chat',
+      fleet_owner: {
+        role: 'FLEET_OWNER',
+        label: 'Fleet Owner — NS tours & travels (Naveed Sayyad)',
+        email: 'owner@fleet.in',
       },
-      {
-        label: 'Tariq Qureshi — Attached Owner (Company Fuel + Toll + Monthly Pay)',
-        phone: '9876543212',
-        pin: '1234',
-        vehicle: 'MH-04-CD-5566 (Dzire CNG)',
-        contract: 'Fuel Card + FASTag Toll Card + Monthly Pay/Advance + Emergency (No Maintenance)',
-      },
-    ],
-  }));
+    };
+  });
 
   // ============================================================================
   // AUTHENTICATION & FREE COMPANY REGISTRATION (Auto-Creates New Google Sheet)
@@ -424,19 +402,7 @@ async function startServer() {
       .filter((t) => (t as any).payment_status === 'PAID')
       .reduce((s, t) => s + Number((t as any).monthly_fee_inr || 0), 0);
 
-    const adminProfilePath = path.resolve(process.cwd(), 'data/super_admin_profile.json');
-    let adminPhotoUrl = '';
-    try {
-      if (fs.existsSync(adminProfilePath)) {
-        const parsed = JSON.parse(fs.readFileSync(adminProfilePath, 'utf-8'));
-        adminPhotoUrl = String(parsed.profile_photo_url || '');
-      }
-    } catch {
-      adminPhotoUrl = '';
-    }
-
     return {
-      admin_profile_photo_url: adminPhotoUrl,
       kpis: {
         total_companies: tenants.length,
         active_companies: tenants.filter((t) => t.status === 'ACTIVE').length,
@@ -566,70 +532,6 @@ async function startServer() {
   });
 
   // ============================================================================
-  // UNIVERSAL PROFILE PHOTO UPDATE (SUPER ADMIN, FLEET OWNER & DRIVERS)
-  // ============================================================================
-
-  app.post('/api/profile/photo', async (req, reply) => {
-    const auth = verifyToken(req.headers.authorization);
-    if (!auth) {
-      return reply.code(401).send({ error: 'Authentication required.' });
-    }
-    const { photo_data_url } = (req.body || {}) as { photo_data_url?: string };
-    const cleaned = String(photo_data_url || '').trim();
-    if (!cleaned.startsWith('data:image/')) {
-      return reply.code(400).send({ error: 'Please upload a valid image file.' });
-    }
-    if (cleaned.length > 350_000) {
-      return reply.code(400).send({ error: 'Profile photo is too large. Please choose a smaller image.' });
-    }
-
-    if (auth.role === 'SUPER_ADMIN') {
-      const dataDir = path.resolve(process.cwd(), 'data');
-      fs.mkdirSync(dataDir, { recursive: true });
-      fs.writeFileSync(
-        path.resolve(dataDir, 'super_admin_profile.json'),
-        JSON.stringify({ profile_photo_url: cleaned, updated_at: new Date().toISOString() }, null, 2),
-        'utf-8'
-      );
-      return { profile_photo_url: cleaned };
-    }
-
-    if (auth.role === 'FLEET_OWNER' && auth.company_id) {
-      const tenant = sheetsService.getTenantById(auth.company_id);
-      if (!tenant) return reply.code(404).send({ error: 'Company not found.' });
-      (tenant as any).owner_photo_url = cleaned;
-      const wb = sheetsService.getCompanyWorkbook(auth.company_id);
-      const settings = wb.tabs['Company_Settings'] || [];
-      const existing = settings.find((s: any) => s.setting_key === 'OWNER_PROFILE_PHOTO');
-      if (existing) {
-        existing.setting_value = cleaned;
-      } else {
-        settings.push({
-          setting_key: 'OWNER_PROFILE_PHOTO',
-          setting_value: cleaned,
-          description: 'Fleet Owner profile photo (compressed avatar)',
-        });
-      }
-      wb.tabs['Company_Settings'] = settings;
-      sheetsService.saveCompanyWorkbook(auth.company_id, wb, 'Company_Settings');
-      return { profile_photo_url: cleaned };
-    }
-
-    if (auth.role === 'DRIVER' && auth.company_id && auth.user_id) {
-      const wb = sheetsService.getCompanyWorkbook(auth.company_id);
-      const users = wb.tabs['Driver_And_Contract_Master'] || [];
-      const driver = users.find((u: any) => u.user_id === auth.user_id);
-      if (!driver) return reply.code(404).send({ error: 'Driver profile not found.' });
-      driver.profile_photo_url = cleaned;
-      wb.tabs['Driver_And_Contract_Master'] = users;
-      sheetsService.saveCompanyWorkbook(auth.company_id, wb, 'Driver_And_Contract_Master');
-      return { profile_photo_url: cleaned };
-    }
-
-    return reply.code(400).send({ error: 'Unable to update profile photo for this account.' });
-  });
-
-  // ============================================================================
   // FLEET OWNER ROUTES
   // ============================================================================
   app.get('/api/owner/dashboard', async (req, reply) => {
@@ -647,15 +549,8 @@ async function startServer() {
     const wb = sheetsService.getCompanyWorkbook(companyId);
     const letstrack_gps = await gpsService.getCompanyFleetTelemetry(companyId);
 
-    const ownerPhotoSetting = (wb.tabs['Company_Settings'] || []).find(
-      (s: any) => s.setting_key === 'OWNER_PROFILE_PHOTO'
-    );
-    const owner_photo_url =
-      (tenant as any).owner_photo_url || ownerPhotoSetting?.setting_value || '';
-
     return {
       tenant,
-      owner_photo_url,
       letstrack_gps,
       contract_presets: CONTRACT_PRESETS,
       vehicles: wb.tabs['Vehicle_Master'] || [],
