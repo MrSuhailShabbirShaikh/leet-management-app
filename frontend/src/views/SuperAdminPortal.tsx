@@ -36,7 +36,7 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
 }) => {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [toast, setToast] = useState('');
+  const [loadError, setLoadError] = useState('');
   const [broadcastInput, setBroadcastInput] = useState('');
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [editingBanner, setEditingBanner] = useState<Record<string, string>>({});
@@ -58,8 +58,11 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
     try {
       const res = await apiFetch('/api/super-admin/overview');
       setData(res);
-    } catch {
-      // ignore
+      setLoadError('');
+    } catch (err: any) {
+      const msg = err?.message || 'Failed to load Super Admin overview.';
+      setLoadError(msg);
+      if (silent) sonnerToast.error(msg);
     } finally {
       if (!silent) setLoading(false);
     }
@@ -74,82 +77,138 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
     company_id: string,
     user_id?: string
   ) => {
-    const res = await apiFetch('/api/super-admin/impersonate', {
-      method: 'POST',
-      body: JSON.stringify({ target_role, company_id, user_id }),
-    });
-    playNotificationChime('SUCCESS');
-    onImpersonateSession(res);
+    try {
+      const res = await apiFetch('/api/super-admin/impersonate', {
+        method: 'POST',
+        body: JSON.stringify({ target_role, company_id, user_id }),
+      });
+      playNotificationChime('SUCCESS');
+      onImpersonateSession(res);
+    } catch (err: any) {
+      sonnerToast.error(err?.message || 'Failed to open impersonation view.');
+    }
   };
 
   const handleGovernancePatch = async (companyId: string, patch: Record<string, any>, msg?: string) => {
-    await apiFetch('/api/super-admin/governance', {
-      method: 'POST',
-      body: JSON.stringify({ company_id: companyId, ...patch }),
-    });
-    playNotificationChime('SUCCESS');
-    showToast(msg || `✅ Updated governance rules for ${companyId}`);
-    await loadOverview(true);
+    try {
+      await apiFetch('/api/super-admin/governance', {
+        method: 'POST',
+        body: JSON.stringify({ company_id: companyId, ...patch }),
+      });
+      playNotificationChime('SUCCESS');
+      showToast(msg || `Updated governance rules for ${companyId}`);
+      await loadOverview(true);
+    } catch (err: any) {
+      sonnerToast.error(err?.message || 'Failed to update company rules.');
+    }
   };
 
   const handleBroadcastAll = async (text: string) => {
-    const res = await apiFetch('/api/super-admin/broadcast-banner', {
-      method: 'POST',
-      body: JSON.stringify({ banner_text: text }),
-    });
-    setBroadcastInput('');
-    playNotificationChime('SUCCESS');
-    showToast(
-      text
-        ? `📢 Broadcast banner pushed to all ${res.updated_companies} companies!`
-        : 'Cleared broadcast banners across all companies.'
-    );
-    await loadOverview(true);
+    try {
+      const res = await apiFetch('/api/super-admin/broadcast-banner', {
+        method: 'POST',
+        body: JSON.stringify({ banner_text: text }),
+      });
+      setBroadcastInput('');
+      playNotificationChime('SUCCESS');
+      showToast(
+        text
+          ? `Broadcast notice sent to all ${res.updated_companies} companies`
+          : 'Cleared broadcast notices across all companies.'
+      );
+      await loadOverview(true);
+    } catch (err: any) {
+      sonnerToast.error(err?.message || 'Failed to send broadcast notice.');
+    }
   };
 
   const handleCreateCompany = async (e: React.FormEvent) => {
     e.preventDefault();
-    await apiFetch('/api/auth/register-company', {
-      method: 'POST',
-      body: JSON.stringify({
-        company_name: newCompName,
-        owner_name: newOwnerName,
-        owner_email: newOwnerEmail,
-        owner_phone: newOwnerPhone,
-        password: newOwnerPass,
-      }),
-    });
-    setNewCompName('');
-    setNewOwnerName('');
-    setNewOwnerEmail('');
-    setNewOwnerPhone('');
-    setShowCreateModal(false);
-    playNotificationChime('SUCCESS');
-    showToast('🏢 New client company provisioned with dedicated 11-tab sheet!');
-    await loadOverview(true);
+    try {
+      await apiFetch('/api/auth/register-company', {
+        method: 'POST',
+        body: JSON.stringify({
+          company_name: newCompName,
+          owner_name: newOwnerName,
+          owner_email: newOwnerEmail,
+          owner_phone: newOwnerPhone,
+          password: newOwnerPass,
+        }),
+      });
+      setNewCompName('');
+      setNewOwnerName('');
+      setNewOwnerEmail('');
+      setNewOwnerPhone('');
+      setShowCreateModal(false);
+      playNotificationChime('SUCCESS');
+      showToast('New client company provisioned with dedicated 11-tab sheet');
+      await loadOverview(true);
+    } catch (err: any) {
+      sonnerToast.error(err?.message || 'Failed to create company.');
+    }
   };
 
   const handleDeleteCompany = async (companyId: string, name: string) => {
-    await apiFetch(`/api/super-admin/tenant/${companyId}`, { method: 'DELETE' });
-    showToast(`🗑️ Deleted company ${name}`);
-    await loadOverview(true);
+    try {
+      await apiFetch(`/api/super-admin/tenant/${companyId}`, { method: 'DELETE' });
+      showToast(`Deleted company ${name}`);
+      await loadOverview(true);
+    } catch (err: any) {
+      sonnerToast.error(err?.message || 'Failed to delete company.');
+    }
   };
 
   const handleShareSheet = async (companyId: string, email: string) => {
-    const res = await apiFetch('/api/super-admin/share-sheet', {
-      method: 'POST',
-      body: JSON.stringify({ company_id: companyId, target_email: email }),
-    });
-    playNotificationChime('SUCCESS');
-    showToast(res.message);
-    await loadOverview(true);
+    try {
+      const res = await apiFetch('/api/super-admin/share-sheet', {
+        method: 'POST',
+        body: JSON.stringify({ company_id: companyId, target_email: email }),
+      });
+      playNotificationChime('SUCCESS');
+      showToast(res.message);
+      await loadOverview(true);
+    } catch (err: any) {
+      sonnerToast.error(err?.message || 'Failed to share Google Sheet.');
+    }
   };
 
-  if (loading || !data) {
+  if (loading && !data) {
     return (
       <div className="min-h-screen bg-slate-50 text-slate-800 flex items-center justify-center">
         <RefreshCw className="w-5 h-5 animate-spin text-emerald-600 mr-2" />
-        <span className="text-sm font-bold">Loading SaaS Super Admin Command Center...</span>
+        <span className="text-sm font-semibold">Loading SaaS Super Admin Command Center...</span>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <div className="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-6 text-center space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-base font-bold text-slate-900">Could not load Super Admin</h2>
+            <p className="text-xs text-slate-600">
+              {loadError || 'Please check your internet connection and try again.'}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => loadOverview(false)}
+              className="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </button>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
       </div>
     );
   }

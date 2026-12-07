@@ -53,6 +53,18 @@ async function startServer() {
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   });
 
+  // Global API error handler — prevents stack trace leaks & ensures clean JSON responses
+  app.setErrorHandler((err: any, req, reply) => {
+    const statusCode =
+      typeof err?.statusCode === 'number' && err.statusCode >= 400 && err.statusCode < 600
+        ? err.statusCode
+        : 500;
+    console.error(`❌ [${req.method} ${req.url}] (${statusCode}):`, err?.message || err);
+    reply.code(statusCode).send({
+      error: statusCode >= 500 ? 'Internal server error. Please try again.' : err?.message || 'Request failed',
+    });
+  });
+
   const sheetsService = new MultiTenantSheetsService();
   await sheetsService.ensureDemoSeed();
   const fleetEngine = new FleetEngineService(sheetsService);

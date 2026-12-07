@@ -45,10 +45,25 @@ export async function apiFetch<T = any>(path: string, options: RequestInit = {})
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, {
-    ...options,
-    headers,
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 25000);
+
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      ...options,
+      headers,
+      signal: options.signal ?? controller.signal,
+    });
+  } catch (err: any) {
+    clearTimeout(timeoutId);
+    if (err?.name === 'AbortError') {
+      throw new Error('Server is taking too long to respond. Please try again.');
+    }
+    throw new Error('Unable to reach server. Please check your internet connection and try again.');
+  } finally {
+    clearTimeout(timeoutId);
+  }
 
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && !path.startsWith('/api/auth/')) {
@@ -56,7 +71,11 @@ export async function apiFetch<T = any>(path: string, options: RequestInit = {})
     window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
   }
   if (!res.ok) {
-    throw new Error(data.error || `Request failed with status ${res.status}`);
+    const fallbackMsg =
+      res.status >= 500
+        ? 'Server error. Please try again in a moment.'
+        : `Request failed (${res.status})`;
+    throw new Error(data.error || fallbackMsg);
   }
   return data as T;
 }
