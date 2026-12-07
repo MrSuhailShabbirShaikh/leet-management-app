@@ -58,7 +58,8 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
   onOpenInstallModal,
 }) => {
   const [lang, setLang] = useState<LangCode>(() => getSavedLang());
-  const [activeTab, setActiveTab] = useState<SimpleOwnerTab>('CHAT_APPROVALS');
+  const [activeTab, setActiveTab] = useState<SimpleOwnerTab | null>(null);
+  const [activeQuickPanel, setActiveQuickPanel] = useState<'ON_DUTY' | 'PENDING_APPROVALS' | null>(null);
   const [hisaabSubTab, setHisaabSubTab] = useState<'SETTLEMENTS' | 'FUEL' | 'REPAIRS' | 'PAPERS'>('SETTLEMENTS');
   const [showAddDriverForm, setShowAddDriverForm] = useState(false);
   const [showAddVehicleForm, setShowAddVehicleForm] = useState(false);
@@ -726,7 +727,17 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
       )}
       <section className="bg-slate-50 border-b border-slate-200 px-3 sm:px-4 lg:px-8 py-3 sm:py-4">
         <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={() =>
+              setActiveQuickPanel((prev) => (prev === 'ON_DUTY' ? null : 'ON_DUTY'))
+            }
+            className={`p-3 sm:p-4 rounded-2xl bg-white border text-left flex items-center justify-between gap-2 min-w-0 transition ${
+              activeQuickPanel === 'ON_DUTY'
+                ? 'border-emerald-600 ring-2 ring-emerald-500/20'
+                : 'border-slate-200 hover:border-emerald-300'
+            }`}
+          >
             <div className="min-w-0">
               <div className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">On Duty Today</div>
               <div className="text-sm sm:text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
@@ -734,16 +745,28 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
               </div>
             </div>
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
-          </div>
+          </button>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-amber-200 flex items-center justify-between gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={() =>
+              setActiveQuickPanel((prev) =>
+                prev === 'PENDING_APPROVALS' ? null : 'PENDING_APPROVALS'
+              )
+            }
+            className={`p-3 sm:p-4 rounded-2xl bg-white border text-left flex items-center justify-between gap-2 min-w-0 transition ${
+              activeQuickPanel === 'PENDING_APPROVALS'
+                ? 'border-amber-500 ring-2 ring-amber-400/25'
+                : 'border-amber-200 hover:border-amber-400'
+            }`}
+          >
             <div className="min-w-0">
               <div className="text-[11px] sm:text-xs font-medium text-amber-800 truncate">Pending Approvals</div>
               <div className="text-sm sm:text-lg font-bold text-amber-700 mt-0.5 tabular-nums truncate">
                 {pendingItems.length} (₹{pendingTotalAmount.toLocaleString('en-IN')})
               </div>
             </div>
-          </div>
+          </button>
 
           <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2 min-w-0">
             <div className="min-w-0">
@@ -783,7 +806,11 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
               <motion.button
                 key={item.id}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab((prev) => (prev === item.id ? null : item.id));
+                  setActiveQuickPanel(null);
+                }}
+                aria-expanded={active}
                 className={`relative min-w-0 py-2.5 sm:py-3 px-2.5 sm:px-4 rounded-xl text-[11px] sm:text-sm font-bold transition flex items-center justify-center gap-1.5 sm:gap-2 border ${
                   active
                     ? 'border-emerald-600 text-white'
@@ -832,8 +859,178 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
 
       {/* Main Content */}
       <main className="flex-1 p-4 lg:p-6 max-w-6xl w-full mx-auto space-y-5">
+        {/* KPI QUICK PANEL 1: ON DUTY DRIVERS */}
+        {activeQuickPanel === 'ON_DUTY' && (
+          <section className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">
+                  Drivers On Duty Today ({onDutyCount} / {contracts.length})
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Active drivers and attached vehicles currently on shift
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveQuickPanel(null)}
+                aria-label="Minimize On Duty list"
+                className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+              >
+                Minimize
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {contracts
+                .filter((u: any) => (u.duty_status || 'ON_DUTY') === 'ON_DUTY')
+                .map((u: any) => (
+                  <div
+                    key={u.user_id}
+                    className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                        <span className="text-xs font-bold text-slate-900 truncate">
+                          {u.full_name}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-slate-500 mt-0.5 truncate">
+                        {u.assigned_vehicle_reg || 'Unassigned'} · {u.phone_number}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedUserId(u.user_id);
+                        setActiveQuickPanel(null);
+                        setActiveTab('CHAT_APPROVALS');
+                      }}
+                      className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-emerald-700 text-xs font-semibold shrink-0 transition"
+                    >
+                      Chat
+                    </button>
+                  </div>
+                ))}
+            </div>
+
+            {contracts.some((u: any) => u.duty_status === 'OFF_DUTY') && (
+              <div className="pt-2 border-t border-slate-100 text-xs text-slate-500">
+                Off duty:{' '}
+                {contracts
+                  .filter((u: any) => u.duty_status === 'OFF_DUTY')
+                  .map((u: any) => u.full_name)
+                  .join(', ')}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* KPI QUICK PANEL 2: PENDING APPROVALS */}
+        {activeQuickPanel === 'PENDING_APPROVALS' && (
+          <section className="bg-white border border-amber-200 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-slate-900">
+                {t.pendingApprovalsTitle} ({pendingItems.length})
+              </h2>
+              <button
+                type="button"
+                onClick={() => setActiveQuickPanel(null)}
+                aria-label="Minimize Pending Approvals"
+                className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+              >
+                Minimize
+              </button>
+            </div>
+
+            {pendingItems.length === 0 ? (
+              <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 p-3 rounded-xl">
+                {t.noPending}
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {pendingItems.map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between gap-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-sm font-bold text-slate-900">
+                          {item.title} —{' '}
+                          <span className="text-emerald-700 tabular-nums">
+                            ₹{item.amount.toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                        <div className="text-xs text-slate-600 font-medium mt-0.5">
+                          {item.user} {item.vehicle ? `· ${item.vehicle}` : ''}
+                        </div>
+                      </div>
+                      {item.photoUrl && (
+                        <button
+                          type="button"
+                          onClick={() => setZoomImageUrl(item.photoUrl!)}
+                          className="shrink-0 relative group rounded-xl overflow-hidden border border-emerald-400 w-12 h-12 bg-white"
+                          title="Tap to zoom photo"
+                        >
+                          <img src={item.photoUrl} alt="Proof" className="w-full h-full object-cover" />
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-amber-200/80">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setUpiPaymentModal({
+                            upiId: companyUpiId,
+                            payeeName: item.user,
+                            amount: item.amount,
+                            note: `${item.title}${item.vehicle ? ` (${item.vehicle})` : ''}`,
+                          })
+                        }
+                        className="w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-1 transition"
+                      >
+                        <IndianRupee className="w-3.5 h-3.5 shrink-0" />
+                        <span>Pay ₹{item.amount.toLocaleString('en-IN')} on UPI</span>
+                      </button>
+
+                      <button
+                        onClick={() => handleDecide(item.type, item.id, 'APPROVED')}
+                        className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs text-center transition"
+                      >
+                        {t.approveBtn}
+                      </button>
+
+                      <button
+                        onClick={() => handleDecide(item.type, item.id, 'REJECTED')}
+                        className="flex-1 sm:flex-none px-3 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 font-semibold text-xs text-center transition"
+                      >
+                        {t.rejectBtn}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* QUIET OVERVIEW STATE WHEN ALL SECTIONS ARE MINIMIZED */}
+        {!activeTab && !activeQuickPanel && (
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-1">
+            <p className="text-sm font-semibold text-slate-900">
+              Select a summary card or section above to open it
+            </p>
+            <p className="text-xs text-slate-500">
+              Tap any active button again at any time to minimize it.
+            </p>
+          </div>
+        )}
+
         {/* =================================================================
-            TAB 1: 💬 CHAT & 1-CLICK APPROVALS
+            TAB 1: CHAT & 1-CLICK APPROVALS
            ================================================================= */}
         {activeTab === 'CHAT_APPROVALS' && (
           <div className="space-y-5">
