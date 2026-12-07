@@ -452,17 +452,12 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
     <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900 flex flex-col max-w-lg mx-auto border-x border-slate-200 pb-20">
       {/* Top App Bar */}
       <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 w-full">
-        <div className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="min-w-0">
-            <img
-              src="/ns-logo.png"
-              alt="NS Tours & Travels"
-              className="h-7 sm:h-8 w-auto object-contain object-left"
-            />
-            <p className="text-[11px] font-medium text-slate-500 truncate mt-0.5">
-              {driver.full_name}
-            </p>
-          </div>
+        <div className="flex items-center min-w-0 flex-1">
+          <img
+            src="/ns-logo.png"
+            alt="NS Tours & Travels"
+            className="h-7 sm:h-8 w-auto object-contain object-left"
+          />
         </div>
 
         <div className="flex items-center gap-1 shrink-0">

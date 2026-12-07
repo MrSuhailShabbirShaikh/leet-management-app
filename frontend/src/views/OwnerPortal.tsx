@@ -711,15 +711,12 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
       <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 sm:px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-3 min-w-0 flex-1">
           {String(tenant.company_name || '').toLowerCase().includes('ns tours') ? (
-            <div className="min-w-0">
+            <div className="flex items-center min-w-0">
               <img
                 src="/ns-logo.png"
                 alt={tenant.company_name}
                 className="h-8 sm:h-9 w-auto object-contain object-left"
               />
-              <p className="text-[11px] sm:text-xs text-slate-500 truncate mt-0.5">
-                {tenant.owner_name}
-              </p>
             </div>
           ) : (
             <>
