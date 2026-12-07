@@ -38,6 +38,7 @@ import {
 } from '../i18n';
 import { VoiceRecorderButton } from '../components/VoiceRecorderButton';
 import { HisaabSlipModal } from '../components/HisaabSlipModal';
+import { UpiAppPickerModal, UpiPaymentRequest } from '../components/UpiAppPickerModal';
 import { playNotificationChime } from '../utils/sound';
 
 interface OwnerPortalProps {
@@ -62,6 +63,7 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
   const [showAddDriverForm, setShowAddDriverForm] = useState(false);
   const [showAddVehicleForm, setShowAddVehicleForm] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [upiPaymentModal, setUpiPaymentModal] = useState<UpiPaymentRequest | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
   const [data, setData] = useState<any>(null);
@@ -590,9 +592,6 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
   if (tenant.status === 'SUSPENDED' || tenant.payment_status === 'LOCKED_UNPAID') {
     const fee = Number(tenant.monthly_fee_inr || 2999);
     const adminUpi = tenant.admin_upi_id || 'admin.nsfleet@upi';
-    const upiPayUrl = `upi://pay?pa=${encodeURIComponent(adminUpi)}&pn=${encodeURIComponent(
-      'Platform Super Admin'
-    )}&am=${fee}&cu=INR`;
 
     return (
       <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
@@ -623,13 +622,21 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
               <code className="font-bold text-slate-900">{adminUpi}</code>
             </div>
           </div>
-          <a
-            href={upiPayUrl}
-            className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md"
+          <button
+            type="button"
+            onClick={() =>
+              setUpiPaymentModal({
+                upiId: adminUpi,
+                payeeName: 'Platform Super Admin',
+                amount: fee,
+                note: `${tenant.company_name} monthly subscription`,
+              })
+            }
+            className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition"
           >
             <IndianRupee className="w-4 h-4" />
             <span>Pay ₹{fee.toLocaleString('en-IN')} via UPI App</span>
-          </a>
+          </button>
           <button
             onClick={onLogout}
             className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
@@ -637,6 +644,11 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
             Logout
           </button>
         </div>
+        <UpiAppPickerModal
+          open={Boolean(upiPaymentModal)}
+          payment={upiPaymentModal}
+          onClose={() => setUpiPaymentModal(null)}
+        />
       </div>
     );
   }
@@ -834,10 +846,6 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {pendingItems.map((item) => {
-                    const upiHref = `upi://pay?pa=${encodeURIComponent(
-                      companyUpiId
-                    )}&pn=${encodeURIComponent(item.user)}&am=${item.amount}&cu=INR`;
-
                     return (
                       <div
                         key={item.id}
@@ -881,13 +889,21 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-amber-200/80">
-                          <a
-                            href={upiHref}
-                            className="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center gap-1 shadow-sm"
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setUpiPaymentModal({
+                                upiId: companyUpiId,
+                                payeeName: item.user,
+                                amount: item.amount,
+                                note: `${item.title}${item.vehicle ? ` (${item.vehicle})` : ''}`,
+                              })
+                            }
+                            className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-1 transition"
                           >
                             <IndianRupee className="w-3.5 h-3.5" />
-                            <span>Pay ₹{item.amount} on UPI</span>
-                          </a>
+                            <span>Pay ₹{item.amount.toLocaleString('en-IN')} on UPI</span>
+                          </button>
 
                           <button
                             onClick={() => handleDecide(item.type, item.id, 'APPROVED')}
@@ -2092,6 +2108,12 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
           </div>
         </div>
       )}
+
+      <UpiAppPickerModal
+        open={Boolean(upiPaymentModal)}
+        payment={upiPaymentModal}
+        onClose={() => setUpiPaymentModal(null)}
+      />
     </div>
   );
 };
