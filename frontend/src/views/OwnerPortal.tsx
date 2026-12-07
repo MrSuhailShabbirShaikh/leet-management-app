@@ -718,7 +718,7 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                 className="h-8 sm:h-9 w-auto object-contain object-left"
               />
               <p className="text-[11px] sm:text-xs text-slate-500 truncate mt-0.5">
-                {tenant.owner_name} · ≤ ₹{autoApproveLimit} Auto-Repair
+                {tenant.owner_name}
               </p>
             </div>
           ) : (
@@ -731,7 +731,7 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                   {tenant.company_name}
                 </h1>
                 <p className="text-[11px] sm:text-xs text-slate-500 truncate">
-                  {tenant.owner_name} · ≤ ₹{autoApproveLimit} Auto-Repair
+                  {tenant.owner_name}
                 </p>
               </div>
             </>
