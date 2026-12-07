@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
+import { Toaster, toast } from 'sonner';
 import { getSavedSession, clearSession, saveSession, UNAUTHORIZED_EVENT } from './api';
 import { AuthPortal } from './views/AuthPortal';
 import { DriverPortal } from './views/DriverPortal';
@@ -34,6 +36,7 @@ export function App() {
     const handleUnauthorized = () => {
       sessionStorage.removeItem(ADMIN_RETURN_KEY);
       setSession(null);
+      toast.info('Session expired. Please sign in again.');
     };
     window.addEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
@@ -70,60 +73,67 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      {/* Return Banner when Super Admin Impersonates an Owner or Driver */}
-      {session?.impersonated_by_super_admin && (
-        <div className="bg-gradient-to-r from-rose-600 via-amber-600 to-rose-600 text-white px-4 py-2 text-xs font-extrabold flex items-center justify-between shadow-md z-50">
-          <span>
-            🛡️ SUPER ADMIN VIEW ACTIVE — Viewing as{' '}
-            <u>{session.role === 'FLEET_OWNER' ? session.tenant?.company_name : session.driver?.full_name}</u>
-          </span>
-          <button
-            onClick={handleReturnToSuperAdmin}
-            className="px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-300 font-extrabold transition"
-          >
-            ← Return to Super Admin Console
-          </button>
+    <MotionConfig reducedMotion="user">
+      <Toaster position="top-center" richColors closeButton />
+      <div className="min-h-screen flex flex-col bg-[var(--surface-canvas)]">
+        {/* Return Banner when Super Admin Impersonates an Owner or Driver */}
+        {session?.impersonated_by_super_admin && (
+          <div className="bg-gradient-to-r from-rose-600 via-amber-600 to-rose-600 text-white px-4 py-2 text-xs font-extrabold flex items-center justify-between shadow-md z-50">
+            <span>
+              🛡️ SUPER ADMIN VIEW ACTIVE — Viewing as{' '}
+              <u>
+                {session.role === 'FLEET_OWNER'
+                  ? session.tenant?.company_name
+                  : session.driver?.full_name}
+              </u>
+            </span>
+            <button
+              onClick={handleReturnToSuperAdmin}
+              className="px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-300 font-extrabold transition"
+            >
+              ← Return to Super Admin Console
+            </button>
+          </div>
+        )}
+
+        <div className="flex-1 flex flex-col">
+          {!session && (
+            <AuthPortal
+              onLoginSuccess={(s) => setSession(s)}
+              onOpenInstallModal={() => setInstallModalOpen(true)}
+            />
+          )}
+
+          {session?.role === 'DRIVER' && (
+            <DriverPortal
+              onLogout={handleLogout}
+              onOpenInstallModal={() => setInstallModalOpen(true)}
+            />
+          )}
+
+          {session?.role === 'FLEET_OWNER' && (
+            <OwnerPortal
+              onLogout={handleLogout}
+              onOpenInstallModal={() => setInstallModalOpen(true)}
+            />
+          )}
+
+          {session?.role === 'SUPER_ADMIN' && (
+            <SuperAdminPortal
+              onLogout={handleLogout}
+              onImpersonateSession={handleImpersonate}
+            />
+          )}
         </div>
-      )}
 
-      <div className="flex-1 flex flex-col">
-        {!session && (
-          <AuthPortal
-            onLoginSuccess={(s) => setSession(s)}
-            onOpenInstallModal={() => setInstallModalOpen(true)}
-          />
-        )}
-
-        {session?.role === 'DRIVER' && (
-          <DriverPortal
-            onLogout={handleLogout}
-            onOpenInstallModal={() => setInstallModalOpen(true)}
-          />
-        )}
-
-        {session?.role === 'FLEET_OWNER' && (
-          <OwnerPortal
-            onLogout={handleLogout}
-            onOpenInstallModal={() => setInstallModalOpen(true)}
-          />
-        )}
-
-        {session?.role === 'SUPER_ADMIN' && (
-          <SuperAdminPortal
-            onLogout={handleLogout}
-            onImpersonateSession={handleImpersonate}
-          />
-        )}
+        <PwaInstallModal
+          open={installModalOpen}
+          onClose={() => setInstallModalOpen(false)}
+          deferredPrompt={deferredPrompt}
+          onTriggerNativeInstall={handleTriggerNativeInstall}
+        />
       </div>
-
-      <PwaInstallModal
-        open={installModalOpen}
-        onClose={() => setInstallModalOpen(false)}
-        deferredPrompt={deferredPrompt}
-        onTriggerNativeInstall={handleTriggerNativeInstall}
-      />
-    </div>
+    </MotionConfig>
   );
 }
 

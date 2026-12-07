@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Truck,
   UserCheck,
@@ -176,51 +177,39 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
           <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/60">
             {/* Role Tabs */}
             <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-100 mb-6">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('DRIVER');
-                  setError('');
-                }}
-                className={`py-2.5 px-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
-                  activeTab === 'DRIVER'
-                    ? 'bg-white text-emerald-700 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <UserCheck className="w-4 h-4" />
-                <span>{t.driverLoginTab}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('OWNER');
-                  setError('');
-                }}
-                className={`py-2.5 px-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
-                  activeTab === 'OWNER'
-                    ? 'bg-white text-emerald-700 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Building2 className="w-4 h-4" />
-                <span>{t.ownerLoginTab}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('REGISTER');
-                  setError('');
-                }}
-                className={`py-2.5 px-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
-                  activeTab === 'REGISTER'
-                    ? 'bg-white text-emerald-700 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <PlusCircle className="w-4 h-4" />
-                <span>{t.newCompanyTab}</span>
-              </button>
+              {(
+                [
+                  { id: 'DRIVER', label: t.driverLoginTab, icon: UserCheck },
+                  { id: 'OWNER', label: t.ownerLoginTab, icon: Building2 },
+                  { id: 'REGISTER', label: t.newCompanyTab, icon: PlusCircle },
+                ] as const
+              ).map((tab) => {
+                const TabIcon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      setError('');
+                    }}
+                    className={`relative py-2.5 px-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
+                      isActive ? 'text-emerald-700' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="auth-role-pill"
+                        transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                        className="absolute inset-0 rounded-xl bg-white shadow-sm"
+                      />
+                    )}
+                    <TabIcon className="w-4 h-4 relative z-10" />
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {error && (

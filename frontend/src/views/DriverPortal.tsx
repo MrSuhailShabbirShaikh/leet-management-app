@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { toast as sonnerToast } from 'sonner';
 import {
   Truck,
   Fuel,
@@ -75,6 +76,7 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
 
   const showToast = (msg: string) => {
     setToast(msg);
+    sonnerToast(msg);
     setTimeout(() => setToast(''), 4000);
   };
 
