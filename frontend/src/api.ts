@@ -1,27 +1,42 @@
 const TOKEN_KEY = 'fleetcare_saas_token';
 const SESSION_KEY = 'fleetcare_saas_session';
+export const UNAUTHORIZED_EVENT = 'fleetcare:unauthorized';
+
+function clearLegacyLocalStorageSession() {
+  try {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(SESSION_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function getSavedSession(): any | null {
+  clearLegacyLocalStorageSession();
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
-    return raw ? JSON.parse(raw) : null;
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!token || !raw) return null;
+    return JSON.parse(raw);
   } catch {
     return null;
   }
 }
 
 export function saveSession(token: string, sessionData: any) {
-  localStorage.setItem(TOKEN_KEY, token);
-  localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+  clearLegacyLocalStorageSession();
+  sessionStorage.setItem(TOKEN_KEY, token);
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
 }
 
 export function clearSession() {
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(SESSION_KEY);
+  clearLegacyLocalStorageSession();
+  sessionStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
 }
 
 export async function apiFetch<T = any>(path: string, options: RequestInit = {}): Promise<T> {
-  const token = localStorage.getItem(TOKEN_KEY);
+  const token = sessionStorage.getItem(TOKEN_KEY);
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(options.headers as any),
@@ -36,6 +51,10 @@ export async function apiFetch<T = any>(path: string, options: RequestInit = {})
   });
 
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && !path.startsWith('/api/auth/')) {
+    clearSession();
+    window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+  }
   if (!res.ok) {
     throw new Error(data.error || `Request failed with status ${res.status}`);
   }
