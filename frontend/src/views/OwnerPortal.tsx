@@ -27,6 +27,7 @@ import {
   Download,
   Search,
   Trash2,
+  ChevronDown,
 } from 'lucide-react';
 import { apiFetch, fileToDataUrl } from '../api';
 import {
@@ -122,10 +123,20 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
   };
 
   const showToast = (msg: string) => {
-    setToast(msg);
     sonnerToast(msg);
-    setTimeout(() => setToast(''), 4000);
   };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (zoomImageUrl) setZoomImageUrl('');
+        else if (settingsOpen) setSettingsOpen(false);
+        else if (activeLetsTrackModal) setActiveLetsTrackModal(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomImageUrl, settingsOpen, activeLetsTrackModal]);
 
   const loadDashboard = async (silent = false) => {
     if (!silent) setLoading(true);
@@ -744,7 +755,14 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                 {onDutyCount} / {contracts.length} Active
               </div>
             </div>
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+              <ChevronDown
+                className={`w-4 h-4 text-slate-400 transition-transform ${
+                  activeQuickPanel === 'ON_DUTY' ? 'rotate-180 text-emerald-600' : ''
+                }`}
+              />
+            </div>
           </button>
 
           <button
@@ -766,6 +784,11 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                 {pendingItems.length} (₹{pendingTotalAmount.toLocaleString('en-IN')})
               </div>
             </div>
+            <ChevronDown
+              className={`w-4 h-4 text-amber-600 shrink-0 transition-transform ${
+                activeQuickPanel === 'PENDING_APPROVALS' ? 'rotate-180' : ''
+              }`}
+            />
           </button>
 
           <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2 min-w-0">
@@ -835,24 +858,21 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                     {item.badge}
                   </span>
                 )}
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 relative z-10 transition-transform ${
+                    active ? 'rotate-180 text-white' : 'text-slate-400'
+                  }`}
+                />
               </motion.button>
             );
           })}
         </div>
       </nav>
 
-      {toast && (
-        <div className="max-w-6xl w-full mx-auto px-4 mt-3">
-          <div className="p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold">
-            {toast}
-          </div>
-        </div>
-      )}
-
       {errorMsg && (
         <div className="max-w-6xl w-full mx-auto px-4 mt-3">
-          <div className="p-3 rounded-xl bg-red-100 border border-red-300 text-red-900 text-xs font-extrabold">
-            ⚠️ {errorMsg}
+          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold">
+            {errorMsg}
           </div>
         </div>
       )}
@@ -1060,12 +1080,12 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                                 ₹{item.amount.toLocaleString('en-IN')}
                               </span>
                             </div>
-                            <div className="text-xs text-slate-600 font-semibold mt-0.5">
-                              👤 {item.user} {item.vehicle ? `• 🚗 ${item.vehicle}` : ''}
+                            <div className="text-xs text-slate-600 font-medium mt-0.5">
+                              {item.user} {item.vehicle ? `· ${item.vehicle}` : ''}
                             </div>
                             {item.type === 'FUEL' && (
-                              <div className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[10px] font-extrabold">
-                                <span>🛰️ LetsTrack GPS Verified: At Highway Fuel Station • Odometer Match</span>
+                              <div className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-semibold">
+                                <span>GPS Verified · At Fuel Station · Odometer Match</span>
                               </div>
                             )}
                           </div>
@@ -1178,8 +1198,8 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                           {selectedUser.full_name}
                         </h3>
                         <p className="text-xs text-slate-600">
-                          📱 <strong>{selectedUser.phone_number}</strong> • PIN:{' '}
-                          <strong>{selectedUser.pin_code}</strong> • 🚗{' '}
+                          <strong>{selectedUser.phone_number}</strong> · PIN:{' '}
+                          <strong>{selectedUser.pin_code}</strong> ·{' '}
                           <strong className="text-emerald-700">
                             {selectedUser.assigned_vehicle_reg}
                           </strong>
@@ -1371,20 +1391,20 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
         )}
 
         {/* =================================================================
-            TAB 2: 🛰️ LIVE LETSTRACK GPS & DRIVERS/VEHICLES
+            TAB 2: LIVE LETSTRACK GPS
            ================================================================= */}
-        {(activeTab === 'LIVE_GPS' || activeTab === 'DRIVERS_VEHICLES') && (
+        {activeTab === 'LIVE_GPS' && (
           <div className="space-y-6">
-            {/* 🛰️ LIVE LETSTRACK GPS FLEET RADAR & ENGINE IMMOBILIZER */}
-            <div className="bg-white border-2 border-emerald-300 rounded-2xl p-5 shadow-sm space-y-4">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-base font-extrabold text-slate-900">
-                      🛰️ LetsTrack Live GPS Fleet Tracker ({data.letstrack_gps?.vehicles?.length || 0} Cars)
+                    <span className="text-base font-bold text-slate-900">
+                      LetsTrack Live GPS Fleet Tracker ({data.letstrack_gps?.vehicles?.length || 0} Cars)
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">
-                      🟢 LIVE HARDWARE CONNECTED (MH12VL7936)
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      Live Hardware Connected (MH12VL7936)
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -1543,11 +1563,19 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                 })}
               </div>
             </div>
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          </div>
+        )}
+
+        {/* =================================================================
+            TAB 3: DRIVERS & VEHICLES
+           ================================================================= */}
+        {activeTab === 'DRIVERS_VEHICLES' && (
+          <div className="space-y-6">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-extrabold text-slate-900">
-                    👥 Drivers &amp; Attached Vehicle Owners ({contracts.length})
+                  <h2 className="text-base font-bold text-slate-900">
+                    Drivers &amp; Attached Vehicle Owners ({contracts.length})
                   </h2>
                   <p className="text-xs text-slate-500">
                     Tap any green <strong className="text-emerald-700">ON</strong> or gray{' '}
@@ -1581,8 +1609,8 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                   onSubmit={handleSaveContract}
                   className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3 text-xs"
                 >
-                  <div className="font-extrabold text-sm text-emerald-950">
-                    ➕ Add New Driver or Attached Vehicle Owner
+                  <div className="font-bold text-sm text-emerald-950">
+                    Add New Driver or Attached Vehicle Owner
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -2120,12 +2148,17 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
         )}
       </main>
 
-      {/* ⚙️ Company Rules & UPI Settings Modal */}
+      {/* Company Rules & UPI Settings Modal */}
       {settingsOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSettingsOpen(false);
+          }}
+          className="fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
+        >
           <form
             onSubmit={handleSaveSettings}
-            className="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs"
+            className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 text-xs"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
@@ -2220,19 +2253,24 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
       {zoomImageUrl && (
         <div
           onClick={() => setZoomImageUrl('')}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-4"
         >
-          <div className="relative max-w-lg w-full bg-white p-3 rounded-3xl shadow-2xl">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-lg w-full bg-white p-3 rounded-2xl shadow-xl border border-slate-200"
+          >
             <button
+              type="button"
               onClick={() => setZoomImageUrl('')}
-              className="absolute top-5 right-5 p-2 rounded-full bg-slate-900 text-white"
+              aria-label="Close photo preview"
+              className="absolute top-5 right-5 p-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
             <img
               src={zoomImageUrl}
               alt="Zoomed Proof"
-              className="w-full max-h-[80vh] object-contain rounded-2xl"
+              className="w-full max-h-[80vh] object-contain rounded-xl"
             />
           </div>
         </div>

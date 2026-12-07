@@ -75,9 +75,7 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
   const [advReason, setAdvReason] = useState('🏠 Family / Home');
 
   const showToast = (msg: string) => {
-    setToast(msg);
     sonnerToast(msg);
-    setTimeout(() => setToast(''), 4000);
   };
 
   const loadProfile = async (silent = false) => {
@@ -362,23 +360,23 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
       title: t.fuelCard,
       sub: t.fuelSub,
       icon: Fuel,
-      bg: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-900',
-      iconBg: 'bg-emerald-600 text-white',
+      bg: 'bg-white hover:bg-emerald-50/40 border-slate-200 text-slate-900',
+      iconBg: 'bg-emerald-50 text-emerald-700',
     },
     driver.enable_maintenance_card && {
       key: 'MAINTENANCE' as const,
       title: t.maintCard,
       sub: t.maintSub,
       icon: Wrench,
-      bg: 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-900',
-      iconBg: 'bg-blue-600 text-white',
+      bg: 'bg-white hover:bg-emerald-50/40 border-slate-200 text-slate-900',
+      iconBg: 'bg-slate-100 text-slate-700',
     },
     driver.enable_emergency_card && {
       key: 'EMERGENCY' as const,
       title: t.emergencyCard,
       sub: t.emergencySub,
       icon: AlertTriangle,
-      bg: 'bg-red-50 hover:bg-red-100 border-red-200 text-red-900',
+      bg: 'bg-red-50/70 hover:bg-red-50 border-red-200 text-red-950',
       iconBg: 'bg-red-600 text-white',
     },
     driver.enable_salary_settlement_card && {
@@ -386,24 +384,24 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
       title: t.salaryCard,
       sub: `₹${Number(settlement?.net_payable_on_10th || driver.monthly_fixed_pay).toLocaleString('en-IN')}`,
       icon: Wallet,
-      bg: 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-900',
-      iconBg: 'bg-amber-500 text-white',
+      bg: 'bg-white hover:bg-emerald-50/40 border-slate-200 text-slate-900',
+      iconBg: 'bg-emerald-50 text-emerald-700',
     },
     driver.enable_fastag_toll_card && {
       key: 'TOLL' as const,
       title: t.tollCard,
       sub: t.tollSub,
       icon: Receipt,
-      bg: 'bg-purple-50 hover:bg-purple-100 border-purple-200 text-purple-900',
-      iconBg: 'bg-purple-600 text-white',
+      bg: 'bg-white hover:bg-emerald-50/40 border-slate-200 text-slate-900',
+      iconBg: 'bg-slate-100 text-slate-700',
     },
     driver.enable_documents_card && {
       key: 'DOCS' as const,
       title: t.docsCard,
       sub: t.docsSub,
       icon: FileText,
-      bg: 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-900',
-      iconBg: 'bg-slate-700 text-white',
+      bg: 'bg-white hover:bg-emerald-50/40 border-slate-200 text-slate-900',
+      iconBg: 'bg-slate-100 text-slate-700',
     },
   ].filter(Boolean) as any[];
 
@@ -459,19 +457,10 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
         </div>
       </header>
 
-      {toast && (
-        <div className="mx-3 mt-2 p-3 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold flex items-center justify-between shadow-sm">
-          <span>{toast}</span>
-          <button onClick={() => setToast('')}>
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
-
       {errorMsg && (
-        <div className="mx-3 mt-2 p-3 rounded-2xl bg-red-100 border border-red-300 text-red-900 text-xs font-extrabold flex items-center justify-between shadow-sm">
-          <span>⚠️ {errorMsg}</span>
-          <button onClick={() => setErrorMsg('')}>
+        <div className="mx-3 mt-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center justify-between">
+          <span>{errorMsg}</span>
+          <button onClick={() => setErrorMsg('')} aria-label="Dismiss error">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -532,8 +521,8 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
                 <span>
                   ₹{Number(settlement?.net_payable_on_10th || driver.monthly_fixed_pay).toLocaleString('en-IN')}
                 </span>
-                <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white">
-                  🧾 Slip →
+                <span className="text-[11px] bg-white/10 px-2 py-0.5 rounded-lg text-white">
+                  View Slip →
                 </span>
               </button>
             </div>
@@ -1359,8 +1348,8 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
                         No: {doc.document_number} • Valid till: {doc.expiry_date}
                       </div>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
-                      🟢 Valid
+                    <span className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                      Valid
                     </span>
                   </div>
                 ))}

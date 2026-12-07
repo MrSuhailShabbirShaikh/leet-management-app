@@ -50,9 +50,7 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
   const [newOwnerPass, setNewOwnerPass] = useState('owner123');
 
   const showToast = (msg: string) => {
-    setToast(msg);
     sonnerToast(msg);
-    setTimeout(() => setToast(''), 4000);
   };
 
   const loadOverview = async (silent = false) => {
@@ -209,14 +207,6 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
           </button>
         </div>
       </header>
-
-      {toast && (
-        <div className="max-w-7xl w-full mx-auto px-6 mt-4">
-          <div className="p-3.5 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold shadow-sm">
-            {toast}
-          </div>
-        </div>
-      )}
 
       <main className="p-6 max-w-7xl w-full mx-auto space-y-6">
         {/* 1. PLATFORM KPI CARDS */}
