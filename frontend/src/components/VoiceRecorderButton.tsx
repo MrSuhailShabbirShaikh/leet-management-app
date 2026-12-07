@@ -122,7 +122,7 @@ export const VoiceRecorderButton: React.FC<VoiceRecorderButtonProps> = ({
     <button
       type="button"
       onClick={stopRecording}
-      className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold animate-pulse shadow-sm"
+      className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold animate-pulse shadow-sm shrink-0"
     >
       <Square className="w-3.5 h-3.5 fill-white" />
       <span>
@@ -133,7 +133,7 @@ export const VoiceRecorderButton: React.FC<VoiceRecorderButtonProps> = ({
     <button
       type="button"
       onClick={startRecording}
-      className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition"
+      className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition shrink-0"
       title="Record Voice Note"
     >
       <Mic className="w-4 h-4" />

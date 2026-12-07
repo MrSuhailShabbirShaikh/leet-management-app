@@ -784,13 +784,15 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
               value={chatText}
               onChange={(e) => setChatText(e.target.value)}
               placeholder={t.typeMessage}
-              className="flex-1 px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+              className="flex-1 min-w-0 px-3 sm:px-3.5 py-2.5 sm:py-3 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
             />
 
             <button
               type="submit"
+              aria-label={t.sendBtn}
+              title={t.sendBtn}
               disabled={sendingChat || !chatText.trim()}
-              className="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold shrink-0"
+              className="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-semibold shrink-0 transition"
             >
               <Send className="w-4 h-4" />
             </button>

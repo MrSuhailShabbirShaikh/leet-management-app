@@ -1132,7 +1132,7 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                       onSubmit={handleSendOwnerChat}
                       className="p-3 bg-white border-t border-slate-200 flex items-center gap-2"
                     >
-                      <label className="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                      <label className="p-2.5 sm:p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer shrink-0">
                         <Camera className="w-5 h-5" />
                         <input
                           type="file"
@@ -1153,15 +1153,17 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                         value={chatInput}
                         onChange={(e) => setChatInput(e.target.value)}
                         placeholder={t.typeMessage}
-                        className="flex-1 px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                        className="flex-1 min-w-0 px-3 sm:px-3.5 py-2.5 sm:py-3 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
                       />
 
                       <button
                         type="submit"
-                        className="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5"
+                        aria-label={t.sendBtn}
+                        title={t.sendBtn}
+                        className="p-3 sm:px-4 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shrink-0 transition"
                       >
-                        <Send className="w-4 h-4" />
-                        <span>{t.sendBtn}</span>
+                        <Send className="w-4 h-4 shrink-0" />
+                        <span className="hidden sm:inline">{t.sendBtn}</span>
                       </button>
                     </form>
                   </>
