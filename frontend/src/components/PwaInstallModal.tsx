@@ -64,9 +64,9 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({
             <button
               type="button"
               onClick={onTriggerNativeInstall}
-              className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-sm transition"
+              className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold text-sm transition"
             >
-              📲 Install App Now
+              Install App Now
             </button>
           </div>
         )}
@@ -84,14 +84,14 @@ export const PwaInstallModal: React.FC<PwaInstallModalProps> = ({
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="font-bold text-blue-700 mb-1 flex items-center gap-1.5">
-              <Share className="w-4 h-4" />
+            <div className="font-semibold text-slate-900 mb-1 flex items-center gap-1.5">
+              <Share className="w-4 h-4 text-emerald-600" />
               iPhone (Safari)
             </div>
             <p className="flex items-center gap-1 flex-wrap">
-              Tap <strong>Share</strong> at the bottom → Tap{' '}
+              Tap <strong>Share</strong> at the bottom, then{' '}
               <strong>&quot;Add to Home Screen&quot;</strong>
-              <PlusSquare className="w-3.5 h-3.5 inline text-blue-600" />.
+              <PlusSquare className="w-3.5 h-3.5 inline text-emerald-600" />.
             </p>
           </div>
         </div>

@@ -13,7 +13,7 @@ export function saveLang(lang: LangCode) {
 }
 
 /**
- * Converts technical backend status codes into simple everyday Traffic-Light labels
+ * Converts backend status codes into clear, scannable status labels
  */
 export function formatSimpleStatus(status: string, lang: LangCode): {
   label: string;
@@ -25,11 +25,11 @@ export function formatSimpleStatus(status: string, lang: LangCode): {
     return {
       label:
         lang === 'HI'
-          ? '✅ पूरा हो गया (बिल जमा)'
+          ? 'पूरा हो गया (बिल जमा)'
           : lang === 'MR'
-          ? '✅ पूर्ण झाले (बिल जमा)'
-          : '✅ Completed (Bill Saved)',
-      colorClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+          ? 'पूर्ण झाले (बिल जमा)'
+          : 'Completed · Bill Saved',
+      colorClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     };
   }
 
@@ -37,11 +37,11 @@ export function formatSimpleStatus(status: string, lang: LangCode): {
     return {
       label:
         lang === 'HI'
-          ? '🟢 मंजूर (पैसे पास) — बिल फोटो डालें'
+          ? 'मंजूर — बिल फोटो डालें'
           : lang === 'MR'
-          ? '🟢 मंजूर (पैसे पास) — बिल फोटो टाका'
-          : '🟢 Approved — Upload Bill Photo',
-      colorClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+          ? 'मंजूर — बिल फोटो टाका'
+          : 'Approved · Upload Bill Photo',
+      colorClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     };
   }
 
@@ -49,178 +49,172 @@ export function formatSimpleStatus(status: string, lang: LangCode): {
     return {
       label:
         lang === 'HI'
-          ? '🔴 नामंजूर (रद्द)'
+          ? 'नामंजूर (रद्द)'
           : lang === 'MR'
-          ? '🔴 नामंजूर (रद्द)'
-          : '🔴 Cancelled by Owner',
-      colorClass: 'bg-red-100 text-red-800 border-red-300',
+          ? 'नामंजूर (रद्द)'
+          : 'Declined by Owner',
+      colorClass: 'bg-red-50 text-red-800 border-red-200',
     };
   }
 
   return {
     label:
       lang === 'HI'
-        ? '🟡 मालिक की मंजूरी बाकी है'
+        ? 'मालिक की मंजूरी बाकी है'
         : lang === 'MR'
-        ? '🟡 मालकाची मंजुरी बाकी आहे'
-        : '🟡 Waiting for Owner Approval',
-    colorClass: 'bg-amber-100 text-amber-900 border-amber-300',
+        ? 'मालकाची मंजुरी बाकी आहे'
+        : 'Pending Owner Approval',
+    colorClass: 'bg-amber-50 text-amber-900 border-amber-200',
   };
 }
 
 export const APP_I18N: Record<LangCode, Record<string, string>> = {
   EN: {
-    appSub: 'Simple Driver & Owner App',
-    downloadApp: 'Download App',
-    driverLoginTab: 'Driver Login',
-    ownerLoginTab: 'Owner Login',
-    newCompanyTab: 'New Company',
+    appSub: 'Fuel approvals, live GPS & 10th-of-month settlement',
+    downloadApp: 'Install App',
+    driverLoginTab: 'Driver',
+    ownerLoginTab: 'Owner',
+    newCompanyTab: 'Register',
     mobileLabel: '10-Digit Mobile Number',
     pinLabel: '4-Digit PIN',
-    loginDriverBtn: 'Open My App',
-    loginOwnerBtn: 'Open Owner Dashboard',
-    quickDemoTitle: '⚡ 1-Tap Test Logins (No Typing Needed)',
-    quickDemoSub: 'Tap any button below to open that screen immediately:',
+    loginDriverBtn: 'Sign In to Driver App',
+    loginOwnerBtn: 'Sign In to Owner Dashboard',
 
     // Driver Tabs & Cards
-    tabActions: '⚡ My Buttons',
-    tabChat: '💬 Owner Chat & Status',
-    tapAnyButton: 'Tap a button below (No typing needed):',
-    fuelCard: '⛽ Request Fuel',
-    fuelSub: 'Tap amount & send',
-    maintCard: '🔧 Garage Repair',
-    maintSub: 'Up to ₹500 Auto-Pass',
-    emergencyCard: '🚨 Breakdown Help',
-    emergencySub: 'Tyre / Battery / Help',
-    salaryCard: '💵 Pay & Advance',
-    salarySub: '10th Hisaab & Advance',
-    tollCard: '🛣️ FASTag / Toll',
-    tollSub: 'Send Toll Receipt',
-    docsCard: '📄 Vehicle Papers',
-    docsSub: 'PUC, Insurance, Permit',
-    chatTitle: '💬 Chat & Request Status with Owner',
-    typeMessage: 'Write message or tap Mic...',
+    tabActions: 'Actions',
+    tabChat: 'Owner Chat',
+    tapAnyButton: 'Select a request below to submit immediately:',
+    fuelCard: 'Request Fuel',
+    fuelSub: 'Log odometer & amount',
+    maintCard: 'Garage Repair',
+    maintSub: 'Up to ₹500 auto-approved',
+    emergencyCard: 'Breakdown Help',
+    emergencySub: 'Tyre, battery & roadside support',
+    salaryCard: 'Pay & Advance',
+    salarySub: '10th monthly settlement',
+    tollCard: 'FASTag / Toll',
+    tollSub: 'Submit toll receipt',
+    docsCard: 'Vehicle Papers',
+    docsSub: 'PUC, insurance & permit',
+    chatTitle: 'Owner Chat & Request Status',
+    typeMessage: 'Write a message or record voice...',
     sendBtn: 'Send',
-    recordVoice: '🎤 Speak',
-    recording: '🔴 Send Voice',
-    uploadBill: '📷 Take Photo of Final Bill',
-    tapAmount: '1. Tap Amount (₹):',
-    tapProblem: '1. Tap Problem:',
-    tapReason: '2. Tap Reason:',
-    takePhotoOptional: '📷 Take Photo (Optional)',
-    submitNow: '✅ Send Now',
+    recordVoice: 'Voice',
+    recording: 'Send Voice',
+    uploadBill: 'Upload Final Bill Photo',
+    tapAmount: '1. Select Amount (₹)',
+    tapProblem: '1. Select Issue',
+    tapReason: '2. Select Reason',
+    takePhotoOptional: 'Attach Photo (Optional)',
+    submitNow: 'Submit Request',
 
-    // Owner 4 Simple Tabs
-    ownerTab1: '💬 Chat & Approvals',
-    ownerTab2: '👥 Drivers & Vehicles',
-    ownerTab3: '📒 Monthly Hisaab & Logs',
-    ownerTab4: '📊 Google Sheet',
-    pendingApprovalsTitle: '⏳ Waiting for Your Approval',
-    noPending: '🎉 All requests are approved! Nothing pending.',
-    approveBtn: '✅ Approve',
-    rejectBtn: '❌ Reject',
+    // Owner Navigation Tabs
+    ownerTab1: 'Chat & Approvals',
+    ownerTab2: 'Drivers & Vehicles',
+    ownerTab3: 'Monthly Hisaab',
+    ownerTab4: 'Google Sheet',
+    pendingApprovalsTitle: 'Pending Approvals',
+    noPending: 'All requests are settled. Nothing pending.',
+    approveBtn: 'Approve',
+    rejectBtn: 'Decline',
   },
   HI: {
-    appSub: 'आसान ड्राइवर और मालिक ऐप',
-    downloadApp: 'ऐप डाउनलोड करें',
-    driverLoginTab: 'ड्राइवर लॉगिन',
-    ownerLoginTab: 'मालिक लॉगिन',
+    appSub: 'फ्यूल मंजूरी, लाइव GPS और 10 तारीख का हिसाब',
+    downloadApp: 'ऐप इंस्टॉल करें',
+    driverLoginTab: 'ड्राइवर',
+    ownerLoginTab: 'मालिक',
     newCompanyTab: 'नई कंपनी',
     mobileLabel: '10 अंकों का मोबाइल नंबर',
     pinLabel: '4 अंकों का पिन (PIN)',
-    loginDriverBtn: 'मेरा ऐप खोलें',
+    loginDriverBtn: 'ड्राइवर ऐप खोलें',
     loginOwnerBtn: 'मालिक डैशबोर्ड खोलें',
-    quickDemoTitle: '⚡ 1-टैप टेस्ट लॉगिन (बिना टाइप किए खोलें)',
-    quickDemoSub: 'नीचे किसी भी बटन को दबाकर तुरंत देखें:',
 
     // Driver Tabs & Cards
-    tabActions: '⚡ काम के बटन',
-    tabChat: '💬 मालिक चैट और स्टेटस',
-    tapAnyButton: 'नीचे कोई भी बटन दबाएं (टाइप करने की ज़रूरत नहीं):',
-    fuelCard: '⛽ फ्यूल (ईंधन) मांगें',
+    tabActions: 'काम के बटन',
+    tabChat: 'मालिक चैट',
+    tapAnyButton: 'तुरंत भेजने के लिए नीचे कोई विकल्प चुनें:',
+    fuelCard: 'फ्यूल (ईंधन) मांगें',
     fuelSub: 'रुपये चुनें और भेजें',
-    maintCard: '🔧 गैरेज रिपेयर',
+    maintCard: 'गैरेज रिपेयर',
     maintSub: '₹500 तक तुरंत पास',
-    emergencyCard: '🚨 गाड़ी ब्रेकडाउन मदद',
-    emergencySub: 'टायर / बैटरी / मदद',
-    salaryCard: '💵 पगार और एडवांस',
+    emergencyCard: 'ब्रेकडाउन मदद',
+    emergencySub: 'टायर, बैटरी और मदद',
+    salaryCard: 'पगार और एडवांस',
     salarySub: '10 तारीख हिसाब',
-    tollCard: '🛣️ फास्टैग / टोल',
+    tollCard: 'फास्टैग / टोल',
     tollSub: 'टोल पर्ची भेजें',
-    docsCard: '📄 गाड़ी के कागज़ात',
+    docsCard: 'गाड़ी के कागज़ात',
     docsSub: 'पीयूसी, बीमा, फिटनेस',
-    chatTitle: '💬 मालिक से बातचीत और स्टेटस',
+    chatTitle: 'मालिक से बातचीत और स्टेटस',
     typeMessage: 'संदेश लिखें या माइक दबाकर बोलें...',
     sendBtn: 'भेजें',
-    recordVoice: '🎤 बोलें',
-    recording: '🔴 आवाज़ भेजें',
-    uploadBill: '📷 पक्के बिल का फोटो खींचें',
-    tapAmount: '1. रकम चुनें (₹):',
-    tapProblem: '1. क्या काम है चुनें:',
-    tapReason: '2. कारण चुनें:',
-    takePhotoOptional: '📷 फोटो खींचें (अगर है)',
-    submitNow: '✅ अभी भेजें',
+    recordVoice: 'बोलें',
+    recording: 'आवाज़ भेजें',
+    uploadBill: 'पक्के बिल का फोटो अपलोड करें',
+    tapAmount: '1. रकम चुनें (₹)',
+    tapProblem: '1. समस्या चुनें',
+    tapReason: '2. कारण चुनें',
+    takePhotoOptional: 'फोटो जोड़ें (वैकल्पिक)',
+    submitNow: 'अभी भेजें',
 
-    // Owner 4 Simple Tabs
-    ownerTab1: '💬 चैट और मंजूरी (Approvals)',
-    ownerTab2: '👥 ड्राइवर और गाड़ियां',
-    ownerTab3: '📒 महीने का हिसाब (Hisaab)',
-    ownerTab4: '📊 गूगल शीट (Sheet)',
-    pendingApprovalsTitle: '⏳ आपकी मंजूरी के लिए रुके हुए काम',
-    noPending: '🎉 सभी काम मंजूर हो चुके हैं! कुछ भी बाकी नहीं है।',
-    approveBtn: '✅ मंजूर करें',
-    rejectBtn: '❌ रद्द करें',
+    // Owner Navigation Tabs
+    ownerTab1: 'चैट और मंजूरी',
+    ownerTab2: 'ड्राइवर और गाड़ियां',
+    ownerTab3: 'महीने का हिसाब',
+    ownerTab4: 'गूगल शीट',
+    pendingApprovalsTitle: 'मंजूरी के लिए रुके काम',
+    noPending: 'सभी काम मंजूर हो चुके हैं। कुछ भी बाकी नहीं है।',
+    approveBtn: 'मंजूर करें',
+    rejectBtn: 'रद्द करें',
   },
   MR: {
-    appSub: 'सोपे ड्रायव्हर आणि मालक ॲप',
-    downloadApp: 'ॲप डाउनलोड करा',
-    driverLoginTab: 'ड्रायव्हर लॉगिन',
-    ownerLoginTab: 'मालक लॉगिन',
+    appSub: 'इंधन मंजुरी, लाईव्ह GPS आणि १० तारखेचा हिशोब',
+    downloadApp: 'ॲप इन्स्टॉल करा',
+    driverLoginTab: 'ड्रायव्हर',
+    ownerLoginTab: 'मालक',
     newCompanyTab: 'नवीन कंपनी',
     mobileLabel: '१० अंकी मोबाईल नंबर',
     pinLabel: '४ अंकी पिन (PIN)',
-    loginDriverBtn: 'माझे ॲप उघडा',
+    loginDriverBtn: 'ड्रायव्हर ॲप उघडा',
     loginOwnerBtn: 'मालक डॅशबोर्ड उघडा',
-    quickDemoTitle: '⚡ १-टॅप टेस्ट लॉगिन (टाईप न करता उघडा)',
-    quickDemoSub: 'खालील कोणतेही बटण दाबून लगेच पहा:',
 
     // Driver Tabs & Cards
-    tabActions: '⚡ कामाची बटणे',
-    tabChat: '💬 मालक चॅट आणि स्टेटस',
-    tapAnyButton: 'खालील कोणतेही बटण दाबा (टाईप करण्याची गरज नाही):',
-    fuelCard: '⛽ इंधन (Fuel) मागणी',
+    tabActions: 'कामाची बटणे',
+    tabChat: 'मालक चॅट',
+    tapAnyButton: 'लगेच पाठवण्यासाठी खालील पर्याय निवडा:',
+    fuelCard: 'इंधन (Fuel) मागणी',
     fuelSub: 'रक्कम निवडा आणि पाठवा',
-    maintCard: '🔧 गॅरेज रिपेअर',
+    maintCard: 'गॅरेज रिपेअर',
     maintSub: '₹५०० पर्यंत लगेच पास',
-    emergencyCard: '🚨 गाडी ब्रेकडाऊन मदत',
-    emergencySub: 'टायर / बॅटरी / मदत',
-    salaryCard: '💵 पगार आणि उचल (Advance)',
+    emergencyCard: 'ब्रेकडाऊन मदत',
+    emergencySub: 'टायर, बॅटरी आणि मदत',
+    salaryCard: 'पगार आणि उचल',
     salarySub: '१० तारखेचा हिशोब',
-    tollCard: '🛣️ फास्टॅग / टोल',
+    tollCard: 'फास्टॅग / टोल',
     tollSub: 'टोल पावती पाठवा',
-    docsCard: '📄 गाडीची कागदपत्रे',
+    docsCard: 'गाडीची कागदपत्रे',
     docsSub: 'पीयूसी, इन्शुरन्स, फिटनेस',
-    chatTitle: '💬 मालकासोबत चॅट आणि स्टेटस',
+    chatTitle: 'मालकासोबत चॅट आणि स्टेटस',
     typeMessage: 'मेसेज लिहा किंवा माईक दाबून बोला...',
     sendBtn: 'पाठवा',
-    recordVoice: '🎤 बोला',
-    recording: '🔴 आवाज पाठवा',
-    uploadBill: '📷 पक्क्या बिलाचा फोटो काढा',
-    tapAmount: '१. रक्कम निवडा (₹):',
-    tapProblem: '१. काय काम आहे निवडा:',
-    tapReason: '२. कारण निवडा:',
-    takePhotoOptional: '📷 फोटो काढा (असल्यास)',
-    submitNow: '✅ आता पाठवा',
+    recordVoice: 'बोला',
+    recording: 'आवाज पाठवा',
+    uploadBill: 'पक्क्या बिलाचा फोटो अपलोड करा',
+    tapAmount: '१. रक्कम निवडा (₹)',
+    tapProblem: '१. समस्या निवडा',
+    tapReason: '२. कारण निवडा',
+    takePhotoOptional: 'फोटो जोडा (पर्यायी)',
+    submitNow: 'आता पाठवा',
 
-    // Owner 4 Simple Tabs
-    ownerTab1: '💬 चॅट आणि मंजुरी (Approvals)',
-    ownerTab2: '👥 ड्रायव्हर आणि गाड्या',
-    ownerTab3: '📒 महिन्याचा हिशोब (Hisaab)',
-    ownerTab4: '📊 गुगल शीट (Sheet)',
-    pendingApprovalsTitle: '⏳ तुमच्या मंजुरीसाठी प्रलंबित कामे',
-    noPending: '🎉 सर्व कामे मंजूर झाली आहेत!',
-    approveBtn: '✅ मंजूर करा',
-    rejectBtn: '❌ रद्द करा',
+    // Owner Navigation Tabs
+    ownerTab1: 'चॅट आणि मंजुरी',
+    ownerTab2: 'ड्रायव्हर आणि गाड्या',
+    ownerTab3: 'महिन्याचा हिशोब',
+    ownerTab4: 'गुगल शीट',
+    pendingApprovalsTitle: 'तुमच्या मंजुरीसाठी प्रलंबित कामे',
+    noPending: 'सर्व कामे मंजूर झाली आहेत.',
+    approveBtn: 'मंजूर करा',
+    rejectBtn: 'रद्द करा',
   },
 };
 

@@ -219,66 +219,66 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
       )}
 
       <main className="p-6 max-w-7xl w-full mx-auto space-y-6">
-        {/* 1. 4 MASTER COMMAND CENTER KPI CARDS */}
+        {/* 1. PLATFORM KPI CARDS */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-bold text-slate-500">🏢 Client Companies</div>
-              <div className="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">
+              <div className="text-xs font-medium text-slate-500">Client Companies</div>
+              <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
                 <NumberFlow value={Number(kpis.total_companies || 0)} />
               </div>
-              <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">
-                🟢 {kpis.active_companies || 0} Active • 🔒 {kpis.locked_companies || 0} Locked
+              <div className="text-xs font-medium text-emerald-700 mt-1">
+                {kpis.active_companies || 0} active · {kpis.locked_companies || 0} locked
               </div>
             </div>
-            <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Building2 className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <Building2 className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-bold text-slate-500">🚛 Total Platform Fleet</div>
-              <div className="text-2xl font-extrabold text-blue-700 mt-0.5 tabular-nums">
+              <div className="text-xs font-medium text-slate-500">Total Platform Fleet</div>
+              <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
                 <NumberFlow value={Number(kpis.total_vehicles || 0)} /> Cars
               </div>
-              <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
-                👤 {kpis.total_drivers || 0} Drivers &amp; Attached Contracts
+              <div className="text-xs font-medium text-slate-500 mt-1">
+                {kpis.total_drivers || 0} drivers &amp; attached contracts
               </div>
             </div>
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
-              <Truck className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+              <Truck className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-bold text-slate-500">💰 Monthly SaaS Revenue</div>
-              <div className="text-2xl font-extrabold text-emerald-700 mt-0.5 tabular-nums">
+              <div className="text-xs font-medium text-slate-500">Monthly SaaS Revenue</div>
+              <div className="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">
                 ₹<NumberFlow value={Number(kpis.total_monthly_revenue_inr || 0)} locales="en-IN" />/mo
               </div>
-              <div className="text-[11px] font-semibold text-amber-700 mt-0.5">
-                Collected: ₹{Number(kpis.collected_revenue_inr || 0).toLocaleString('en-IN')} • Due: ₹
+              <div className="text-xs font-medium text-slate-500 mt-1 tabular-nums">
+                Collected ₹{Number(kpis.collected_revenue_inr || 0).toLocaleString('en-IN')} · Due ₹
                 {Number(kpis.due_revenue_inr || 0).toLocaleString('en-IN')}
               </div>
             </div>
-            <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <IndianRupee className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <IndianRupee className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-bold text-slate-500">⚡ Global Activity Pulse</div>
-              <div className="text-2xl font-extrabold text-purple-700 mt-0.5">
-                {globalActivity.length} Events
+              <div className="text-xs font-medium text-slate-500">Global Activity Pulse</div>
+              <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+                <NumberFlow value={globalActivity.length} /> Events
               </div>
-              <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+              <div className="text-xs font-medium text-slate-500 mt-1">
                 Live across all client workbooks
               </div>
             </div>
-            <div className="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
-              <Activity className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+              <Activity className="w-5 h-5" />
             </div>
           </div>
         </section>

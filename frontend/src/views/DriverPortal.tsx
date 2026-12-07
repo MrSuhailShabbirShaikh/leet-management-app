@@ -413,18 +413,18 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col max-w-lg mx-auto border-x border-slate-200 shadow-xl">
+    <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900 flex flex-col max-w-lg mx-auto border-x border-slate-200 pb-20">
       {/* Top App Bar */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
             <Truck className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-sm font-extrabold text-slate-900 leading-tight">
+            <h1 className="text-sm font-bold tracking-tight text-slate-900 leading-tight">
               NS tours &amp; travels
             </h1>
-            <p className="text-[11px] font-semibold text-slate-500 truncate max-w-[170px]">
+            <p className="text-[11px] font-medium text-slate-500 truncate max-w-[170px]">
               {driver.full_name}
             </p>
           </div>
@@ -437,9 +437,9 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
               <button
                 key={code}
                 onClick={() => handleLanguageSwitch(code)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-bold transition ${
+                className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition ${
                   lang === code
-                    ? 'bg-emerald-600 text-white shadow-sm'
+                    ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -450,7 +450,8 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
 
           <button
             onClick={onLogout}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600"
+            className="p-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 transition"
+            aria-label="Logout"
             title="Logout"
           >
             <LogOut className="w-4 h-4" />

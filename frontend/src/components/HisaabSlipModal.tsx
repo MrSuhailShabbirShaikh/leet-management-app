@@ -91,7 +91,7 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2 tabular-nums">
+          <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2 tabular-nums">
             <div className="flex justify-between text-slate-700">
               <span>Base Monthly Pay / Contract:</span>
               <strong className="text-slate-900">
