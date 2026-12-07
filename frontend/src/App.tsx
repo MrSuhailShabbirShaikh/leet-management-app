@@ -43,6 +43,7 @@ export function App() {
   }, []);
 
   const handleLogout = () => {
+    toast.dismiss();
     clearSession();
     sessionStorage.removeItem(ADMIN_RETURN_KEY);
     setSession(null);

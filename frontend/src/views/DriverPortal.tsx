@@ -22,11 +22,12 @@ import {
 } from 'lucide-react';
 import { apiFetch, fileToDataUrl } from '../api';
 import {
- APP_I18N,
- LangCode,
- formatSimpleStatus,
- getSavedLang,
- saveLang,
+  APP_I18N,
+  LangCode,
+  formatSimpleStatus,
+  formatDocType,
+  getSavedLang,
+  saveLang,
 } from '../i18n';
 import { VoiceRecorderButton } from '../components/VoiceRecorderButton';
 import { HisaabSlipModal } from '../components/HisaabSlipModal';
@@ -74,9 +75,18 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
  const [advAmount, setAdvAmount] = useState('2000');
  const [advReason, setAdvReason] = useState('Family / Home');
 
- const showToast = (msg: string) => {
- sonnerToast(msg);
- };
+  const showToast = (msg: string) => {
+    sonnerToast(msg);
+  };
+
+  useEffect(() => {
+    if (!activeModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveModal(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeModal]);
 
  const loadProfile = async (silent = false) => {
  if (!silent) setLoading(true);
@@ -669,7 +679,7 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
  TAB 2: OWNER CHAT (FULL WHATSAPP-STYLE VOICE & CARD THREAD)
          ===================================================================== */}
       {bottomTab === 'CHAT' && (
-        <div className="flex-1 flex flex-col overflow-hidden pb-16">
+        <div className="h-[calc(100dvh-116px)] flex flex-col overflow-hidden">
           <section className="flex-1 p-3.5 space-y-3 overflow-y-auto bg-slate-100">
             {messages.map((m: any) => {
  const isDriver = m.sender_role === 'DRIVER';
@@ -935,8 +945,15 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
 
       {/* ZERO-TYPING 1-TAP PRESET MODALS */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-white border border-slate-200 rounded-t-3xl sm:rounded-lg max-w-md w-full p-5 max-h-[92vh] overflow-y-auto shadow-sm">
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveModal(null);
+          }}
+          className="fixed inset-0 z-50 bg-slate-900/45 flex items-end sm:items-center justify-center p-0 sm:p-4"
+        >
+          <div className="bg-white border border-slate-200 rounded-t-lg sm:rounded-lg max-w-md w-full p-5 max-h-[92vh] overflow-y-auto shadow-sm">
             <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
               <h3 className="text-base font-semibold text-slate-900">
                 {activeModal === 'FUEL' && t.fuelCard}
@@ -947,8 +964,10 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
                 {activeModal === 'DOCS' && t.docsCard}
               </h3>
               <button
- onClick={() => setActiveModal(null)}
- className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900"
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setActiveModal(null)}
+                className="p-1.5 rounded-md bg-slate-100 text-slate-600 hover:text-slate-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1377,7 +1396,7 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
  className="p-3.5 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-between"
                   >
                     <div>
-                      <div className="font-semibold text-slate-900 text-sm">{doc.doc_type}</div>
+                      <div className="font-semibold text-slate-900 text-sm">{formatDocType(doc.doc_type)}</div>
                       <div className="text-xs text-slate-600 mt-0.5">
  No: {doc.document_number} • Valid till: {doc.expiry_date}
                       </div>

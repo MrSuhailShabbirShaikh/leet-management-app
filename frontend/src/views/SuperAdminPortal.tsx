@@ -47,7 +47,16 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
  const [newOwnerName, setNewOwnerName] = useState('');
  const [newOwnerEmail, setNewOwnerEmail] = useState('');
  const [newOwnerPhone, setNewOwnerPhone] = useState('');
- const [newOwnerPass, setNewOwnerPass] = useState('owner123');
+ const [newOwnerPass, setNewOwnerPass] = useState('');
+
+ useEffect(() => {
+   if (!showCreateModal) return;
+   const onKeyDown = (e: KeyboardEvent) => {
+     if (e.key === 'Escape') setShowCreateModal(false);
+   };
+   window.addEventListener('keydown', onKeyDown);
+   return () => window.removeEventListener('keydown', onKeyDown);
+ }, [showCreateModal]);
 
  const showToast = (msg: string) => {
  sonnerToast(msg);
@@ -717,19 +726,27 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
 
       {/* Modal: Provision New Client Company */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowCreateModal(false);
+          }}
+          className="fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
+        >
           <form
- onSubmit={handleCreateCompany}
- className="bg-white border border-slate-200 rounded-lg max-w-md w-full p-6 shadow-sm space-y-3.5 text-xs"
+            onSubmit={handleCreateCompany}
+            className="bg-white border border-slate-200 rounded-lg max-w-md w-full p-6 shadow-sm space-y-3.5 text-xs"
           >
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="text-base font-semibold text-slate-900">
                 Provision New Client Company
               </h3>
               <button
- type="button"
- onClick={() => setShowCreateModal(false)}
- className="p-1 rounded-lg bg-slate-100 text-slate-600"
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setShowCreateModal(false)}
+                className="p-1.5 rounded-md bg-slate-100 text-slate-600 hover:text-slate-900"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -787,11 +804,12 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
               <div>
                 <label className="block font-bold text-slate-700 mb-1">Initial Password *</label>
                 <input
- type="text"
- value={newOwnerPass}
- onChange={(e) => setNewOwnerPass(e.target.value)}
- className="w-full px-3.5 py-2.5 rounded-md bg-slate-50 border border-slate-300"
- required
+                  type="password"
+                  value={newOwnerPass}
+                  onChange={(e) => setNewOwnerPass(e.target.value)}
+                  placeholder="Set initial password"
+                  className="w-full px-3.5 py-2.5 rounded-md bg-slate-50 border border-slate-300"
+                  required
                 />
               </div>
             </div>

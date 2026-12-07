@@ -68,9 +68,30 @@ export function formatSimpleStatus(status: string, lang: LangCode): {
   };
 }
 
+export function formatDocType(raw: string): string {
+  const map: Record<string, string> = {
+    PUC_CERTIFICATE: 'PUC Certificate',
+    COMPREHENSIVE_INSURANCE: 'Comprehensive Insurance',
+    FITNESS_CERTIFICATE: 'Fitness Certificate',
+    NATIONAL_PERMIT: 'National Permit',
+    STATE_PERMIT: 'State Permit',
+    RC_BOOK: 'RC Book',
+    ROAD_TAX: 'Road Tax',
+  };
+  const key = String(raw || '').toUpperCase().trim();
+  if (map[key]) return map[key];
+  return key
+    .split('_')
+    .filter(Boolean)
+    .map((w) => w.charAt(0) + w.slice(1).toLowerCase())
+    .join(' ');
+}
+
 export const APP_I18N: Record<LangCode, Record<string, string>> = {
   EN: {
     appSub: 'Fuel approvals, live GPS & 10th-of-month settlement',
+    portalHeading: 'Fleet Operations Portal',
+    portalSub: 'Sign in to manage vehicles, approvals, live GPS, and monthly settlements.',
     downloadApp: 'Install App',
     driverLoginTab: 'Driver',
     ownerLoginTab: 'Owner',
@@ -120,6 +141,8 @@ export const APP_I18N: Record<LangCode, Record<string, string>> = {
   },
   HI: {
     appSub: 'फ्यूल मंजूरी, लाइव GPS और 10 तारीख का हिसाब',
+    portalHeading: 'फ्लीट संचालन पोर्टल',
+    portalSub: 'गाड़ियां, मंजूरी, लाइव GPS और महीने का हिसाब देखने के लिए लॉगिन करें।',
     downloadApp: 'ऐप इंस्टॉल करें',
     driverLoginTab: 'ड्राइवर',
     ownerLoginTab: 'मालिक',
@@ -169,6 +192,8 @@ export const APP_I18N: Record<LangCode, Record<string, string>> = {
   },
   MR: {
     appSub: 'इंधन मंजुरी, लाईव्ह GPS आणि १० तारखेचा हिशोब',
+    portalHeading: 'फ्लीट संचालन पोर्टल',
+    portalSub: 'गाड्या, मंजुरी, लाईव्ह GPS आणि महिन्याचा हिशोब पाहण्यासाठी लॉगिन करा.',
     downloadApp: 'ॲप इन्स्टॉल करा',
     driverLoginTab: 'ड्रायव्हर',
     ownerLoginTab: 'मालक',
