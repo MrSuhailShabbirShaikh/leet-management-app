@@ -135,20 +135,20 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+            <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0">
               {(['EN', 'HI', 'MR'] as LangCode[]).map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => handleLangChange(code)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+                  className={`px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition ${
                     lang === code
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {code === 'EN' ? 'English' : code === 'HI' ? 'हिंदी' : 'मराठी'}
+                  {code === 'EN' ? 'EN' : code === 'HI' ? 'हिंदी' : 'मराठी'}
                 </button>
               ))}
             </div>
@@ -157,9 +157,9 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
               type="button"
               whileTap={{ scale: 0.98 }}
               onClick={onOpenInstallModal}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition shrink-0"
             >
-              <Smartphone className="w-4 h-4 text-emerald-600" />
+              <Smartphone className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{t.downloadApp}</span>
             </motion.button>
           </div>
@@ -349,7 +349,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
                       Owner Name
@@ -379,7 +379,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
                       Email

@@ -562,7 +562,7 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
     },
     {
       id: 'LIVE_GPS',
-      label: 'Live GPS (MH12VL7936)',
+      label: 'Live GPS',
       icon: Truck,
       badge: (data.letstrack_gps?.vehicles || []).length,
     },
@@ -656,26 +656,28 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 sm:px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
             <Truck className="w-5 h-5" />
           </div>
-          <div>
-            <h1 className="text-base font-bold tracking-tight text-slate-900">{tenant.company_name}</h1>
-            <p className="text-xs text-slate-500">
-              {tenant.owner_name} · ≤ ₹{autoApproveLimit} Auto-Repair · UPI: {companyUpiId}
+          <div className="min-w-0">
+            <h1 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 truncate">
+              {tenant.company_name}
+            </h1>
+            <p className="text-[11px] sm:text-xs text-slate-500 truncate">
+              {tenant.owner_name} · ≤ ₹{autoApproveLimit} Auto-Repair
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+        <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto">
+          <div className="flex rounded-xl bg-slate-100 p-0.5 sm:p-1 border border-slate-200 shrink-0">
             {(['EN', 'HI', 'MR'] as LangCode[]).map((code) => (
               <button
                 key={code}
                 onClick={() => handleLangChange(code)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+                className={`px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition ${
                   lang === code
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
@@ -686,31 +688,33 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
             ))}
           </div>
 
-          <button
-            onClick={() => setSettingsOpen(true)}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
-            aria-label="Fleet Rules & UPI Settings"
-            title="Fleet Rules & UPI Settings"
-          >
-            <Settings className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              onClick={() => setSettingsOpen(true)}
+              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+              aria-label="Fleet Rules & UPI Settings"
+              title="Fleet Rules & UPI Settings"
+            >
+              <Settings className="w-4 h-4" />
+            </button>
 
-          <button
-            onClick={onOpenInstallModal}
-            className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition"
-          >
-            <Smartphone className="w-4 h-4 text-emerald-600" />
-            <span className="hidden sm:inline">{t.downloadApp}</span>
-          </button>
+            <button
+              onClick={onOpenInstallModal}
+              className="px-2.5 sm:px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition"
+            >
+              <Smartphone className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span className="hidden sm:inline">{t.downloadApp}</span>
+            </button>
 
-          <button
-            onClick={onLogout}
-            aria-label="Logout"
-            title="Logout"
-            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 text-xs font-semibold flex items-center gap-1.5 transition"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
+            <button
+              onClick={onLogout}
+              aria-label="Logout"
+              title="Logout"
+              className="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 text-xs font-semibold flex items-center gap-1.5 transition"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -720,31 +724,31 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
           Notice from Super Admin: {tenant.admin_banner_notice}
         </div>
       )}
-      <section className="bg-slate-50 border-b border-slate-200 px-4 lg:px-8 py-4">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between">
-            <div>
-              <div className="text-xs font-medium text-slate-500">On Duty Today</div>
-              <div className="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
+      <section className="bg-slate-50 border-b border-slate-200 px-3 sm:px-4 lg:px-8 py-3 sm:py-4">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2 min-w-0">
+            <div className="min-w-0">
+              <div className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">On Duty Today</div>
+              <div className="text-sm sm:text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
                 {onDutyCount} / {contracts.length} Active
               </div>
             </div>
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-amber-200 flex items-center justify-between">
-            <div>
-              <div className="text-xs font-medium text-amber-800">Pending Approvals</div>
-              <div className="text-lg font-bold text-amber-700 mt-0.5 tabular-nums">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-amber-200 flex items-center justify-between gap-2 min-w-0">
+            <div className="min-w-0">
+              <div className="text-[11px] sm:text-xs font-medium text-amber-800 truncate">Pending Approvals</div>
+              <div className="text-sm sm:text-lg font-bold text-amber-700 mt-0.5 tabular-nums truncate">
                 {pendingItems.length} (₹{pendingTotalAmount.toLocaleString('en-IN')})
               </div>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between">
-            <div>
-              <div className="text-xs font-medium text-slate-500">Approved Fuel + Repair</div>
-              <div className="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2 min-w-0">
+            <div className="min-w-0">
+              <div className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Fuel + Repair</div>
+              <div className="text-sm sm:text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
                 ₹<NumberFlow value={approvedFuelSpend + approvedMaintSpend} locales="en-IN" />
               </div>
             </div>
@@ -756,22 +760,22 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
               setActiveTab('HISAAB_REPORTS');
               setHisaabSubTab('PAPERS');
             }}
-            className="p-4 rounded-2xl bg-white border border-red-200 text-left flex items-center justify-between hover:bg-red-50/40 transition"
+            className="p-3 sm:p-4 rounded-2xl bg-white border border-red-200 text-left flex items-center justify-between gap-2 min-w-0 hover:bg-red-50/40 transition"
           >
-            <div>
-              <div className="text-xs font-medium text-red-700">Papers Expiring</div>
-              <div className="text-lg font-bold text-red-600 mt-0.5 tabular-nums">
+            <div className="min-w-0">
+              <div className="text-[11px] sm:text-xs font-medium text-red-700 truncate">Papers Expiring</div>
+              <div className="text-sm sm:text-lg font-bold text-red-600 mt-0.5 tabular-nums">
                 <NumberFlow value={expiringDocsCount} /> Alerts
               </div>
             </div>
-            <AlertTriangle className="w-5 h-5 text-red-500" />
+            <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-red-500 shrink-0" />
           </button>
         </div>
       </section>
 
       {/* 5 Simple Navigation Tabs */}
-      <nav className="bg-white border-b border-slate-200 px-4 lg:px-8 py-2.5">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-5 gap-2">
+      <nav className="bg-white border-b border-slate-200 px-3 sm:px-4 lg:px-8 py-2.5">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -780,7 +784,7 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                 key={item.id}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setActiveTab(item.id)}
-                className={`relative py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 border ${
+                className={`relative min-w-0 py-2.5 sm:py-3 px-2.5 sm:px-4 rounded-xl text-[11px] sm:text-sm font-bold transition flex items-center justify-center gap-1.5 sm:gap-2 border ${
                   active
                     ? 'border-emerald-600 text-white'
                     : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
@@ -793,11 +797,11 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                     className="absolute inset-0 rounded-xl bg-emerald-600 shadow-sm"
                   />
                 )}
-                <Icon className="w-4 h-4 shrink-0 relative z-10" />
+                <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 relative z-10" />
                 <span className="truncate relative z-10">{item.label}</span>
                 {item.badge !== undefined && item.badge > 0 && (
                   <span
-                    className={`relative z-10 px-2 py-0.5 rounded-full text-xs font-extrabold tabular-nums ${
+                    className={`relative z-10 shrink-0 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold tabular-nums ${
                       active ? 'bg-white text-emerald-700' : 'bg-amber-200 text-amber-900'
                     }`}
                   >
@@ -899,22 +903,22 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                                 note: `${item.title}${item.vehicle ? ` (${item.vehicle})` : ''}`,
                               })
                             }
-                            className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-1 transition"
+                            className="w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-1 transition"
                           >
-                            <IndianRupee className="w-3.5 h-3.5" />
+                            <IndianRupee className="w-3.5 h-3.5 shrink-0" />
                             <span>Pay ₹{item.amount.toLocaleString('en-IN')} on UPI</span>
                           </button>
 
                           <button
                             onClick={() => handleDecide(item.type, item.id, 'APPROVED')}
-                            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm"
+                            className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs text-center transition"
                           >
                             {t.approveBtn}
                           </button>
 
                           <button
                             onClick={() => handleDecide(item.type, item.id, 'REJECTED')}
-                            className="px-3 py-2 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 font-bold text-xs"
+                            className="flex-1 sm:flex-none px-3 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 font-semibold text-xs text-center transition"
                           >
                             {t.rejectBtn}
                           </button>

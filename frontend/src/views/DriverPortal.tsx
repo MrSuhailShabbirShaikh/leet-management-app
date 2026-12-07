@@ -415,29 +415,29 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
   return (
     <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900 flex flex-col max-w-lg mx-auto border-x border-slate-200 pb-20">
       {/* Top App Bar */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
-            <Truck className="w-5 h-5" />
+      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 py-2.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <Truck className="w-4 h-4" />
           </div>
-          <div>
-            <h1 className="text-sm font-bold tracking-tight text-slate-900 leading-tight">
+          <div className="min-w-0">
+            <h1 className="text-sm font-bold tracking-tight text-slate-900 leading-tight truncate">
               NS tours &amp; travels
             </h1>
-            <p className="text-[11px] font-medium text-slate-500 truncate max-w-[170px]">
+            <p className="text-[11px] font-medium text-slate-500 truncate">
               {driver.full_name}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 shrink-0">
           {/* Language Switcher */}
           <div className="flex rounded-xl bg-slate-100 p-0.5 border border-slate-200">
             {(['EN', 'HI', 'MR'] as LangCode[]).map((code) => (
               <button
                 key={code}
                 onClick={() => handleLanguageSwitch(code)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition ${
+                className={`px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold transition ${
                   lang === code
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
@@ -450,7 +450,7 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
 
           <button
             onClick={onLogout}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 transition"
+            className="p-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 transition shrink-0"
             aria-label="Logout"
             title="Logout"
           >
@@ -483,42 +483,42 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
       {bottomTab === 'HOME' && (
         <main className="flex-1 p-3.5 space-y-4 overflow-y-auto pb-20">
           {/* Vehicle & Duty Hero Card */}
-          <div className="p-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white shadow-lg space-y-3">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-[11px] text-emerald-300 font-bold uppercase tracking-wider">
+          <div className="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[11px] text-emerald-300 font-semibold uppercase tracking-wider">
                   Assigned Vehicle
                 </div>
-                <div className="text-xl font-extrabold tracking-tight mt-0.5">
+                <div className="text-lg sm:text-xl font-bold tracking-tight mt-0.5">
                   {vehicle?.registration_no || driver.assigned_vehicle_reg}
                 </div>
                 <div className="text-xs text-slate-300">
-                  {vehicle?.model_name || 'Fleet Vehicle'} • {vehicle?.fuel_type || 'CNG'} •{' '}
+                  {vehicle?.model_name || 'Fleet Vehicle'} · {vehicle?.fuel_type || 'CNG'} ·{' '}
                   {vehicle?.current_odometer || 0} km
                 </div>
               </div>
 
               <button
                 onClick={handleToggleDuty}
-                className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold flex items-center gap-1.5 transition shadow-md ${
+                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shrink-0 ${
                   isOnDuty
                     ? 'bg-emerald-500 text-slate-950'
-                    : 'bg-slate-700 text-slate-200 border border-slate-600'
+                    : 'bg-slate-800 text-slate-200 border border-slate-700'
                 }`}
               >
-                <Power className="w-4 h-4" />
+                <Power className="w-4 h-4 shrink-0" />
                 <span>
                   {isOnDuty
                     ? lang === 'HI'
-                      ? '🟢 ड्यूटी चालू'
+                      ? 'ड्यूटी चालू'
                       : lang === 'MR'
-                      ? '🟢 ड्युटी सुरू'
-                      : '🟢 On Duty'
+                      ? 'ड्युटी सुरू'
+                      : 'On Duty'
                     : lang === 'HI'
-                    ? '🔴 ड्यूटी बंद'
+                    ? 'ड्यूटी बंद'
                     : lang === 'MR'
-                    ? '🔴 ड्युटी बंद'
-                    : '🔴 Off Duty'}
+                    ? 'ड्युटी बंद'
+                    : 'Off Duty'}
                 </span>
               </button>
             </div>
