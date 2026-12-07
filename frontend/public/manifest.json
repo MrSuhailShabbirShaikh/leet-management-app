@@ -1,7 +1,7 @@
 {
   "name": "NS Tours & Travels — Fleet Management App",
   "short_name": "NS Tours",
-  "description": "Fleet management app for fuel approvals, live GPS tracking, driver contracts, and monthly settlement.",
+  "description": "Official Fleet Management App for NS Tours & Travels — Live GPS, fuel & repair approvals, and 10th-of-month settlement.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -9,7 +9,7 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/app-icon.png",
+      "src": "/ns-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
