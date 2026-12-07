@@ -132,15 +132,15 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
           </div>
 
           <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-            <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0">
+            <div className="flex rounded-md bg-slate-100 p-0.5 border border-slate-200 shrink-0">
               {(['EN', 'HI', 'MR'] as LangCode[]).map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => handleLangChange(code)}
-                  className={`px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition ${
+                  className={`px-2 sm:px-2.5 py-1 rounded text-[11px] sm:text-xs font-medium transition ${
                     lang === code
-                      ? 'bg-white text-slate-900 shadow-sm'
+                      ? 'bg-white text-slate-900 border border-slate-200/80'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -151,32 +151,32 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
 
             <motion.button
               type="button"
-              whileTap={{ scale: 0.98 }}
+              whileTap={{ scale: 0.99 }}
               onClick={onOpenInstallModal}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-medium transition shrink-0"
             >
-              <Smartphone className="w-4 h-4 text-emerald-600 shrink-0" />
+              <Smartphone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               <span>{t.downloadApp}</span>
             </motion.button>
           </div>
         </div>
       </header>
 
-      {/* Spacious Centered Login Workspace */}
+      {/* Centered Formal Login Card */}
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="max-w-md w-full space-y-6">
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
-              Run your entire fleet from one screen
+          <div className="text-center space-y-1.5">
+            <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+              Fleet Operations Portal
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Approve fuel and repairs, track live vehicle GPS, and settle driver pay every 10th of the month.
+            <p className="text-sm text-slate-500">
+              Sign in to manage vehicles, approvals, live GPS, and monthly settlements.
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            {/* Role Tabs with Motion layoutId */}
-            <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 mb-6">
+          <div className="bg-white border border-slate-200 rounded-lg p-6">
+            {/* Classic Underline Role Tabs */}
+            <div className="grid grid-cols-3 border-b border-slate-200 mb-6">
               {(
                 [
                   { id: 'DRIVER', label: t.driverLoginTab, icon: UserCheck },
@@ -194,19 +194,19 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       setActiveTab(tab.id);
                       setError('');
                     }}
-                    className={`relative py-2.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-                      isActive ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'
+                    className={`relative pb-3 pt-1 px-2 text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
+                      isActive ? 'text-emerald-700' : 'text-slate-500 hover:text-slate-900'
                     }`}
                   >
+                    <TabIcon className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    <span>{tab.label}</span>
                     {isActive && (
                       <motion.span
-                        layoutId="auth-role-pill"
-                        transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                        className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                        layoutId="auth-role-underline"
+                        transition={{ type: 'spring', stiffness: 450, damping: 36 }}
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600"
                       />
                     )}
-                    <TabIcon className={`w-4 h-4 relative z-10 ${isActive ? 'text-emerald-600' : ''}`} />
-                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
@@ -235,7 +235,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                     placeholder="Enter 10-digit mobile number"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold tabular-nums focus:border-emerald-600 focus:bg-white focus:outline-none transition"
+                    className="w-full px-3.5 py-2.5 rounded-md bg-white border border-slate-300 text-slate-900 text-sm font-medium tabular-nums focus:border-emerald-600 focus:outline-none transition"
                     required
                   />
                 </div>
@@ -255,7 +255,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={pin}
                       onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
                       placeholder="••••"
-                      className="w-full px-4 py-3 pr-12 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-base font-bold tracking-[0.4em] tabular-nums focus:border-emerald-600 focus:bg-white focus:outline-none transition"
+                      className="w-full px-3.5 py-2.5 pr-11 rounded-md bg-white border border-slate-300 text-slate-900 text-sm font-semibold tracking-[0.4em] tabular-nums focus:border-emerald-600 focus:outline-none transition"
                       required
                     />
                     <button
@@ -273,7 +273,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   type="submit"
                   whileTap={{ scale: 0.99 }}
                   disabled={loading || phone.length < 10 || pin.length < 4}
-                  className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
                 >
                   <span>{loading ? 'Signing in...' : t.loginDriverBtn}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -295,7 +295,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter registered email"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:border-emerald-600 focus:bg-white focus:outline-none transition"
+                    className="w-full px-3.5 py-2.5 rounded-md bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:border-emerald-600 focus:outline-none transition"
                     required
                   />
                 </div>
@@ -311,7 +311,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter password"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:border-emerald-600 focus:bg-white focus:outline-none transition"
+                    className="w-full px-3.5 py-2.5 rounded-md bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:border-emerald-600 focus:outline-none transition"
                     required
                   />
                 </div>
@@ -320,7 +320,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   type="submit"
                   whileTap={{ scale: 0.99 }}
                   disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
                 >
                   <span>{loading ? 'Signing in...' : t.loginOwnerBtn}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -408,7 +408,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   type="submit"
                   whileTap={{ scale: 0.99 }}
                   disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold text-sm transition flex items-center justify-center gap-2"
                 >
                   <span>{loading ? 'Creating account...' : 'Create Fleet Account'}</span>
                   <ArrowRight className="w-4 h-4" />

@@ -24,7 +24,6 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../api';
 import { playNotificationChime } from '../utils/sound';
-import { ProfileAvatarButton } from '../components/ProfileAvatarButton';
 
 interface SuperAdminPortalProps {
   onLogout: () => void;
@@ -223,32 +222,25 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
       {/* Top Command Header */}
       <header className="sticky top-0 z-30 bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
         <div className="flex items-center gap-3">
-          <div className="px-2.5 py-1.5 rounded-xl bg-white flex items-center justify-center shrink-0">
-            <img
-              src="/logo.png"
-              alt="NS Tours & Travels"
-              className="h-7 w-auto object-contain"
-            />
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center shadow-lg">
+            <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight">
-              Super Admin Console
-            </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-lg font-extrabold tracking-tight">
+                SaaS Super Admin — Platform God-Mode
+              </h1>
+              <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase">
+                Master Control
+              </span>
+            </div>
             <p className="text-xs text-slate-400">
-              Company governance, subscriptions, and sheet access
+              1-Click Impersonation • Feature Kill-Switches • Subscription Locks • Live Broadcasts
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <ProfileAvatarButton
-            name="Super Admin"
-            photoUrl={data.admin_profile_photo_url}
-            onPhotoUpdated={(url) =>
-              setData((prev: any) => (prev ? { ...prev, admin_profile_photo_url: url } : prev))
-            }
-          />
-
           <button
             onClick={() => setShowCreateModal(true)}
             className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm"
@@ -278,64 +270,72 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
       <main className="p-6 max-w-7xl w-full mx-auto space-y-6">
         {/* 1. PLATFORM KPI CARDS */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
+          <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-medium text-slate-500">Client Companies</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                Client Companies
+              </div>
+              <div className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">
                 <NumberFlow value={Number(kpis.total_companies || 0)} />
               </div>
-              <div className="text-xs font-medium text-emerald-700 mt-1">
+              <div className="text-xs text-slate-500 mt-1">
                 {kpis.active_companies || 0} active · {kpis.locked_companies || 0} locked
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Building2 className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <Building2 className="w-4 h-4" strokeWidth={1.75} />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
+          <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-medium text-slate-500">Total Platform Fleet</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                Total Platform Fleet
+              </div>
+              <div className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">
                 <NumberFlow value={Number(kpis.total_vehicles || 0)} /> Cars
               </div>
-              <div className="text-xs font-medium text-slate-500 mt-1">
+              <div className="text-xs text-slate-500 mt-1">
                 {kpis.total_drivers || 0} drivers &amp; attached contracts
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
-              <Truck className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center">
+              <Truck className="w-4 h-4" strokeWidth={1.75} />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
+          <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-medium text-slate-500">Monthly SaaS Revenue</div>
-              <div className="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                Monthly Revenue
+              </div>
+              <div className="text-2xl font-semibold text-emerald-700 mt-1 tabular-nums">
                 ₹<NumberFlow value={Number(kpis.total_monthly_revenue_inr || 0)} locales="en-IN" />/mo
               </div>
-              <div className="text-xs font-medium text-slate-500 mt-1 tabular-nums">
+              <div className="text-xs text-slate-500 mt-1 tabular-nums">
                 Collected ₹{Number(kpis.collected_revenue_inr || 0).toLocaleString('en-IN')} · Due ₹
                 {Number(kpis.due_revenue_inr || 0).toLocaleString('en-IN')}
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <IndianRupee className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <IndianRupee className="w-4 h-4" strokeWidth={1.75} />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
+          <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-medium text-slate-500">Global Activity Pulse</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                Activity Pulse
+              </div>
+              <div className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">
                 <NumberFlow value={globalActivity.length} /> Events
               </div>
-              <div className="text-xs font-medium text-slate-500 mt-1">
-                Live across all client workbooks
+              <div className="text-xs text-slate-500 mt-1">
+                Across all client workbooks
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
-              <Activity className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center">
+              <Activity className="w-4 h-4" strokeWidth={1.75} />
             </div>
           </div>
         </section>

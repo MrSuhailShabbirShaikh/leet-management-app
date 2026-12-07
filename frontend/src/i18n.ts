@@ -109,12 +109,12 @@ export const APP_I18N: Record<LangCode, Record<string, string>> = {
     submitNow: 'Submit Request',
 
     // Owner Navigation Tabs
-    ownerTab1: 'Chat & Approvals',
+    ownerTab1: 'Messages & Approvals',
     ownerTab2: 'Drivers & Vehicles',
-    ownerTab3: 'Monthly Hisaab',
+    ownerTab3: 'Monthly Settlement',
     ownerTab4: 'Google Sheet',
     pendingApprovalsTitle: 'Pending Approvals',
-    noPending: 'All requests are settled. Nothing pending.',
+    noPending: 'No pending approvals.',
     approveBtn: 'Approve',
     rejectBtn: 'Decline',
   },

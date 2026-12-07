@@ -91,7 +91,7 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
 
         {/* Voucher Body */}
         <div className="py-4 space-y-3 text-xs">
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div className="p-3 rounded-md bg-slate-50 border border-slate-200 space-y-1">
             <div className="flex justify-between">
               <span className="text-slate-500">Driver / Attached Owner:</span>
               <strong className="text-slate-900">{settlement.user_name}</strong>
@@ -106,7 +106,7 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2 tabular-nums">
+          <div className="p-4 rounded-md bg-white border border-slate-200 space-y-2 tabular-nums">
             <div className="flex justify-between text-slate-700">
               <span>Base Monthly Pay / Contract:</span>
               <strong className="text-slate-900">
@@ -145,7 +145,7 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
+            className="py-2.5 px-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition"
           >
             {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? 'Copied Slip!' : 'Copy for WhatsApp'}</span>
@@ -154,7 +154,7 @@ export const HisaabSlipModal: React.FC<HisaabSlipModalProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition"
+            className="py-2.5 px-3 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition"
           >
             <Printer className="w-4 h-4" />
             <span>Print / Save PDF</span>

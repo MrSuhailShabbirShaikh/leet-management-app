@@ -121,7 +121,7 @@ export const UpiAppPickerModal: React.FC<UpiAppPickerModalProps> = ({
           </div>
 
           {/* Payment Summary */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div className="p-3.5 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="text-xs font-medium text-slate-500">Paying to</div>
               <div className="text-sm font-bold text-slate-900 truncate">{payment.payeeName}</div>
@@ -146,7 +146,7 @@ export const UpiAppPickerModal: React.FC<UpiAppPickerModalProps> = ({
                 onClick={() => {
                   toast.info(`Opening ${app.name} for ₹${payment.amount.toLocaleString('en-IN')}`);
                 }}
-                className="w-full p-3 rounded-xl bg-white hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-300 flex items-center justify-between gap-3 transition"
+                className="w-full p-3 rounded-md bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 flex items-center justify-between gap-3 transition"
               >
                 <div className="flex items-center gap-3">
                   <span className="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold flex items-center justify-center">
@@ -167,7 +167,7 @@ export const UpiAppPickerModal: React.FC<UpiAppPickerModalProps> = ({
             <button
               type="button"
               onClick={handleCopyUpi}
-              className="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+              className="py-2.5 px-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
             >
               {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'UPI ID Copied' : 'Copy UPI ID'}</span>
@@ -175,7 +175,7 @@ export const UpiAppPickerModal: React.FC<UpiAppPickerModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
+              className="py-2.5 px-3 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"
             >
               Cancel
             </button>

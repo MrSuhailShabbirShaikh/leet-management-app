@@ -504,13 +504,13 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
       {bottomTab === 'HOME' && (
         <main className="flex-1 p-3.5 space-y-4 overflow-y-auto pb-20">
           {/* Vehicle & Duty Hero Card */}
-          <div className="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+          <div className="p-4 rounded-lg bg-slate-900 text-white space-y-3 border border-slate-800">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-[11px] text-emerald-300 font-semibold uppercase tracking-wider">
+                <div className="text-[11px] text-slate-400 font-medium uppercase tracking-wider">
                   Assigned Vehicle
                 </div>
-                <div className="text-lg sm:text-xl font-bold tracking-tight mt-0.5">
+                <div className="text-lg font-semibold tracking-tight mt-0.5 tabular-nums">
                   {vehicle?.registration_no || driver.assigned_vehicle_reg}
                 </div>
                 <div className="text-xs text-slate-300">
@@ -521,13 +521,13 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
 
               <button
                 onClick={handleToggleDuty}
-                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shrink-0 ${
+                className={`px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition shrink-0 ${
                   isOnDuty
-                    ? 'bg-emerald-500 text-slate-950'
+                    ? 'bg-emerald-600 text-white'
                     : 'bg-slate-800 text-slate-200 border border-slate-700'
                 }`}
               >
-                <Power className="w-4 h-4 shrink-0" />
+                <Power className="w-3.5 h-3.5 shrink-0" />
                 <span>
                   {isOnDuty
                     ? lang === 'HI'
@@ -545,15 +545,15 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
             </div>
 
             <div className="pt-2.5 border-t border-white/10 flex items-center justify-between text-xs">
-              <span className="text-slate-300">10th Net Payable Hisaab:</span>
+              <span className="text-slate-300">10th Monthly Settlement</span>
               <button
                 onClick={() => setSlipModalOpen(true)}
-                className="font-extrabold text-emerald-400 hover:underline flex items-center gap-1"
+                className="font-semibold text-emerald-400 hover:underline flex items-center gap-1.5 tabular-nums"
               >
                 <span>
                   ₹{Number(settlement?.net_payable_on_10th || driver.monthly_fixed_pay).toLocaleString('en-IN')}
                 </span>
-                <span className="text-[11px] bg-white/10 px-2 py-0.5 rounded-lg text-white">
+                <span className="text-[11px] bg-white/10 px-2 py-0.5 rounded text-white">
                   View Slip →
                 </span>
               </button>
@@ -561,8 +561,10 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
           </div>
 
           {/* Dynamic 1-Tap Action Cards Grid */}
-          <div className="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm">
-            <div className="text-xs font-extrabold text-slate-700 mb-3">{t.tapAnyButton}</div>
+          <div className="bg-white rounded-lg p-4 border border-slate-200">
+            <div className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-3">
+              {t.tapAnyButton}
+            </div>
             <div className="grid grid-cols-2 gap-2.5">
               {enabledCards.map((card) => {
                 const Icon = card.icon;
@@ -573,12 +575,12 @@ export const DriverPortal: React.FC<DriverPortalProps> = ({ onLogout }) => {
                       setErrorMsg('');
                       setActiveModal(card.key);
                     }}
-                    className={`p-4 rounded-2xl border ${card.bg} text-left transition active:scale-95 flex flex-col justify-between shadow-sm`}
+                    className={`p-3.5 rounded-md border ${card.bg} text-left transition active:scale-[0.99] flex flex-col justify-between`}
                   >
                     <div
-                      className={`w-10 h-10 rounded-xl ${card.iconBg} flex items-center justify-center mb-2.5 shadow-sm`}
+                      className={`w-8 h-8 rounded-md ${card.iconBg} flex items-center justify-center mb-2.5`}
                     >
-                      <Icon className="w-5 h-5" />
+                      <Icon className="w-4 h-4" strokeWidth={1.75} />
                     </div>
                     <div className="text-sm font-extrabold">{card.title}</div>
                     <div className="text-[11px] opacity-80 font-semibold mt-0.5">{card.sub}</div>
