@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../api';
 import { playNotificationChime } from '../utils/sound';
+import { ProfileAvatarButton } from '../components/ProfileAvatarButton';
 
 interface SuperAdminPortalProps {
   onLogout: () => void;
@@ -222,25 +223,32 @@ export const SuperAdminPortal: React.FC<SuperAdminPortalProps> = ({
       {/* Top Command Header */}
       <header className="sticky top-0 z-30 bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center shadow-lg">
-            <ShieldCheck className="w-6 h-6" />
+          <div className="px-2.5 py-1.5 rounded-xl bg-white flex items-center justify-center shrink-0">
+            <img
+              src="/logo.png"
+              alt="NS Tours & Travels"
+              className="h-7 w-auto object-contain"
+            />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-extrabold tracking-tight">
-                SaaS Super Admin — Platform God-Mode
-              </h1>
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase">
-                Master Control
-              </span>
-            </div>
+            <h1 className="text-base sm:text-lg font-bold tracking-tight">
+              Super Admin Console
+            </h1>
             <p className="text-xs text-slate-400">
-              1-Click Impersonation • Feature Kill-Switches • Subscription Locks • Live Broadcasts
+              Company governance, subscriptions, and sheet access
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
+          <ProfileAvatarButton
+            name="Super Admin"
+            photoUrl={data.admin_profile_photo_url}
+            onPhotoUpdated={(url) =>
+              setData((prev: any) => (prev ? { ...prev, admin_profile_photo_url: url } : prev))
+            }
+          />
+
           <button
             onClick={() => setShowCreateModal(true)}
             className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm"

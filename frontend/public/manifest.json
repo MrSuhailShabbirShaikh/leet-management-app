@@ -1,18 +1,24 @@
 {
-  "name": "NS tours & travels — Fleet Management App",
+  "name": "NS Tours & Travels — Fleet Management App",
   "short_name": "NS Tours",
-  "description": "Role-based Fleet Management PWA for Fleet Owners, Company Drivers & Attached Vehicle Owners",
+  "description": "Fleet management app for fuel approvals, live GPS tracking, driver contracts, and monthly settlement.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#10b981",
+  "background_color": "#ffffff",
+  "theme_color": "#059669",
   "orientation": "portrait-primary",
   "icons": [
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "/icon.svg",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

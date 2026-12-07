@@ -123,15 +123,14 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
       {/* Clean Solid Header (No Glass, No Extra Badges) */}
       <header className="bg-white border-b border-slate-200 px-4 py-4 sticky top-0 z-30">
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
-              <Truck className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="text-base font-bold tracking-tight text-slate-900">
-                NS tours &amp; travels
-              </h1>
-              <p className="text-xs text-slate-500">{t.appSub}</p>
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/logo.png"
+              alt="NS Tours & Travels"
+              className="h-8 sm:h-9 w-auto object-contain shrink-0"
+            />
+            <div className="hidden sm:block border-l border-slate-200 pl-3 min-w-0">
+              <p className="text-xs text-slate-500 truncate">{t.appSub}</p>
             </div>
           </div>
 
