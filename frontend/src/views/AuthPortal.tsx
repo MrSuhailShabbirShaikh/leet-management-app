@@ -6,10 +6,9 @@ import {
   Smartphone,
   PlusCircle,
   ArrowRight,
-  Delete,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { apiFetch, saveSession } from '../api';
 import { APP_I18N, LangCode, getSavedLang, saveLang } from '../i18n';
@@ -26,15 +25,15 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
 }) => {
   const [lang, setLang] = useState<LangCode>(() => getSavedLang());
   const [activeTab, setActiveTab] = useState<'DRIVER' | 'OWNER' | 'REGISTER'>('DRIVER');
-  const [showQuickAccounts, setShowQuickAccounts] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const [phone, setPhone] = useState('9876543210');
-  const [pin, setPin] = useState('1234');
+  const [phone, setPhone] = useState('');
+  const [pin, setPin] = useState('');
+  const [showPin, setShowPin] = useState(false);
 
-  const [email, setEmail] = useState('owner@fleet.in');
-  const [password, setPassword] = useState('owner123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const [regCompany, setRegCompany] = useState('');
   const [regOwnerName, setRegOwnerName] = useState('');
@@ -49,26 +48,16 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
     saveLang(code);
   };
 
-  const handlePinKeyPress = (digit: string) => {
-    if (pin.length < 4) {
-      setPin((prev) => prev + digit);
-    }
-  };
-
-  const handlePinBackspace = () => {
-    setPin((prev) => prev.slice(0, -1));
-  };
-
-  const handleDriverLogin = async (e?: React.FormEvent, customPhone?: string, customPin?: string) => {
-    if (e) e.preventDefault();
+  const handleDriverLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError('');
     setLoading(true);
     try {
       const res = await apiFetch('/api/auth/login-driver', {
         method: 'POST',
         body: JSON.stringify({
-          phone: customPhone ?? phone,
-          pin: customPin ?? pin,
+          phone: phone.trim(),
+          pin: pin.trim(),
         }),
       });
       playNotificationChime('SUCCESS');
@@ -81,16 +70,16 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
     }
   };
 
-  const handleOwnerLogin = async (e?: React.FormEvent, customEmail?: string, customPassword?: string) => {
-    if (e) e.preventDefault();
+  const handleOwnerLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError('');
     setLoading(true);
     try {
       const res = await apiFetch('/api/auth/login-owner', {
         method: 'POST',
         body: JSON.stringify({
-          email: customEmail ?? email,
-          password: customPassword ?? password,
+          email: email.trim(),
+          password,
         }),
       });
       playNotificationChime('SUCCESS');
@@ -111,10 +100,10 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
       const res = await apiFetch('/api/auth/register-company', {
         method: 'POST',
         body: JSON.stringify({
-          company_name: regCompany,
-          owner_name: regOwnerName,
-          owner_email: regEmail,
-          owner_phone: regPhone,
+          company_name: regCompany.trim(),
+          owner_name: regOwnerName.trim(),
+          owner_email: regEmail.trim(),
+          owner_phone: regPhone.trim(),
           password: regPassword,
         }),
       });
@@ -170,6 +159,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
             </div>
 
             <button
+              type="button"
               onClick={onOpenInstallModal}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"
             >
@@ -182,7 +172,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
 
       {/* Centered Production Login Card */}
       <main className="flex-1 flex items-center justify-center p-4 py-8">
-        <div className="max-w-md w-full space-y-4">
+        <div className="max-w-md w-full">
           <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-200/60">
             {/* Role Tabs */}
             <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-100 mb-6">
@@ -241,111 +231,96 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
 
             {/* TAB 1: DRIVER / ATTACHED OWNER LOGIN */}
             {activeTab === 'DRIVER' && (
-              <form onSubmit={(e) => handleDriverLogin(e)} className="space-y-4">
+              <form onSubmit={handleDriverLogin} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label htmlFor="driver-phone" className="block text-xs font-bold text-slate-700 mb-1.5">
                     {t.mobileLabel}
                   </label>
                   <input
+                    id="driver-phone"
                     type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel"
+                    maxLength={10}
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="9876543210"
-                    className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 text-base font-extrabold tracking-wide focus:border-emerald-600 focus:bg-white focus:outline-none"
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                    placeholder="Enter 10-digit mobile number"
+                    className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 text-base font-bold tracking-wide focus:border-emerald-600 focus:bg-white focus:outline-none"
                     required
                   />
                 </div>
 
-                {/* Touch 4-Dot PIN Pad */}
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-slate-700">{t.pinLabel}</span>
-                    <div className="flex items-center gap-2">
-                      {[0, 1, 2, 3].map((idx) => (
-                        <div
-                          key={idx}
-                          className={`w-8 h-8 rounded-xl border-2 flex items-center justify-center text-sm font-extrabold transition ${
-                            pin[idx]
-                              ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm'
-                              : 'bg-white border-slate-300 text-slate-300'
-                          }`}
-                        >
-                          {pin[idx] ? '●' : '○'}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2">
-                    {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
-                      <button
-                        type="button"
-                        key={digit}
-                        onClick={() => handlePinKeyPress(digit)}
-                        className="py-2.5 rounded-xl bg-white hover:bg-emerald-50 active:scale-95 border border-slate-200 text-base font-extrabold text-slate-900 shadow-sm transition"
-                      >
-                        {digit}
-                      </button>
-                    ))}
+                {/* Clean 4-Digit PIN Input (Native Keyboard — No On-Screen Keypad) */}
+                <div>
+                  <label htmlFor="driver-pin" className="block text-xs font-bold text-slate-700 mb-1.5">
+                    {t.pinLabel}
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="driver-pin"
+                      type={showPin ? 'text' : 'password'}
+                      inputMode="numeric"
+                      pattern="[0-9]{4}"
+                      autoComplete="one-time-code"
+                      maxLength={4}
+                      value={pin}
+                      onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                      placeholder="••••"
+                      className="w-full px-4 py-3.5 pr-12 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 text-lg font-extrabold tracking-[0.45em] focus:border-emerald-600 focus:bg-white focus:outline-none"
+                      required
+                    />
                     <button
                       type="button"
-                      onClick={() => setPin('')}
-                      className="py-2.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 text-xs font-bold text-slate-700"
+                      onClick={() => setShowPin((prev) => !prev)}
+                      aria-label={showPin ? 'Hide PIN' : 'Show PIN'}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition"
                     >
-                      Clear
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handlePinKeyPress('0')}
-                      className="py-2.5 rounded-xl bg-white hover:bg-emerald-50 active:scale-95 border border-slate-200 text-base font-extrabold text-slate-900 shadow-sm transition"
-                    >
-                      0
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handlePinBackspace}
-                      className="py-2.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 text-slate-700 flex items-center justify-center"
-                    >
-                      <Delete className="w-4 h-4" />
+                      {showPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  disabled={loading || pin.length < 4}
+                  disabled={loading || phone.length < 10 || pin.length < 4}
                   className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20"
                 >
-                  <span>{loading ? '...' : t.loginDriverBtn}</span>
+                  <span>{loading ? 'Signing in...' : t.loginDriverBtn}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>
             )}
 
-            {/* TAB 2: FLEET OWNER LOGIN */}
+            {/* TAB 2: FLEET OWNER / ADMIN LOGIN */}
             {activeTab === 'OWNER' && (
-              <form onSubmit={(e) => handleOwnerLogin(e)} className="space-y-4">
+              <form onSubmit={handleOwnerLogin} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label htmlFor="owner-email" className="block text-xs font-bold text-slate-700 mb-1.5">
                     Registered Email
                   </label>
                   <input
+                    id="owner-email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="owner@fleet.in"
+                    placeholder="Enter registered email"
                     className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold focus:border-emerald-600 focus:bg-white focus:outline-none"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                  <label htmlFor="owner-password" className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Password
+                  </label>
                   <input
+                    id="owner-password"
                     type="password"
+                    autoComplete="current-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
+                    placeholder="Enter password"
                     className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold focus:border-emerald-600 focus:bg-white focus:outline-none"
                     required
                   />
@@ -354,9 +329,9 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20"
+                  className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20"
                 >
-                  <span>{loading ? '...' : t.loginOwnerBtn}</span>
+                  <span>{loading ? 'Signing in...' : t.loginOwnerBtn}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>
@@ -374,7 +349,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={regCompany}
                     onChange={(e) => setRegCompany(e.target.value)}
                     placeholder="e.g. Metro Cabs Pune"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold focus:border-emerald-600 focus:bg-white focus:outline-none"
                     required
                   />
                 </div>
@@ -388,8 +363,8 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       type="text"
                       value={regOwnerName}
                       onChange={(e) => setRegOwnerName(e.target.value)}
-                      placeholder="Naveed Sayyad"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
+                      placeholder="Full Name"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold focus:border-emerald-600 focus:bg-white focus:outline-none"
                       required
                     />
                   </div>
@@ -397,10 +372,11 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     <label className="block text-xs font-bold text-slate-700 mb-1">Mobile *</label>
                     <input
                       type="tel"
+                      inputMode="numeric"
                       value={regPhone}
                       onChange={(e) => setRegPhone(e.target.value)}
-                      placeholder="9800011111"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
+                      placeholder="10-digit mobile"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold focus:border-emerald-600 focus:bg-white focus:outline-none"
                       required
                     />
                   </div>
@@ -413,8 +389,8 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       type="email"
                       value={regEmail}
                       onChange={(e) => setRegEmail(e.target.value)}
-                      placeholder="owner@metrocabs.in"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
+                      placeholder="owner@company.in"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold focus:border-emerald-600 focus:bg-white focus:outline-none"
                       required
                     />
                   </div>
@@ -427,7 +403,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={regPassword}
                       onChange={(e) => setRegPassword(e.target.value)}
                       placeholder="Password"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold focus:border-emerald-600 focus:bg-white focus:outline-none"
                       required
                     />
                   </div>
@@ -436,152 +412,18 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md"
+                  className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md"
                 >
-                  <span>Create Fleet Account</span>
+                  <span>{loading ? 'Creating account...' : 'Create Fleet Account'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>
             )}
           </div>
-
-          {/* Collapsible Quick Access Drawer (Clean & Unobtrusive) */}
-          <div className="bg-white/80 border border-slate-200 rounded-2xl overflow-hidden text-xs">
-            <button
-              type="button"
-              onClick={() => setShowQuickAccounts(!showQuickAccounts)}
-              className="w-full px-4 py-3 flex items-center justify-between font-bold text-slate-600 hover:text-slate-900"
-            >
-              <span>⚡ Quick Login Accounts (Owner, Driver &amp; Attached)</span>
-              {showQuickAccounts ? (
-                <ChevronUp className="w-4 h-4" />
-              ) : (
-                <ChevronDown className="w-4 h-4" />
-              )}
-            </button>
-
-            {showQuickAccounts && (
-              <div className="p-3.5 pt-2 space-y-3 border-t border-slate-100">
-                {/* 1. SaaS Super Admin */}
-                <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-                    1. Platform Owner (You)
-                  </div>
-                  <button
-                    onClick={() => handleOwnerLogin(undefined, 'admin@fleetcare.in', 'admin123')}
-                    className="w-full p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-left flex items-center justify-between"
-                  >
-                    <div>
-                      <div>🛡️ SaaS Super Admin (God-Mode Console)</div>
-                      <div className="text-[10px] font-normal text-slate-300">
-                        Control all 3 Fleet Companies, Lock/Unlock &amp; Impersonate any account
-                      </div>
-                    </div>
-                    <span className="text-amber-300 text-xs">Open →</span>
-                  </button>
-                </div>
-
-                {/* 2. Dummy Fleet Owners (3 Different Client Companies) */}
-                <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-                    2. Dummy Fleet Owners (3 Subscribing Companies)
-                  </div>
-                  <div className="space-y-1.5">
-                    <button
-                      onClick={() => handleOwnerLogin(undefined, 'owner@fleet.in', 'owner123')}
-                      className="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 font-bold text-left flex items-center justify-between"
-                    >
-                      <div>
-                        <div>👑 Owner #1: NS tours &amp; travels (Naveed Sayyad)</div>
-                        <div className="text-[10px] font-normal text-emerald-700">
-                          owner@fleet.in • 6 Cars • 6 Drivers &amp; Attached Contracts
-                        </div>
-                      </div>
-                      <span className="text-emerald-700">Open →</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleOwnerLogin(undefined, 'metro@cabs.in', 'owner123')}
-                      className="w-full p-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-950 font-bold text-left flex items-center justify-between"
-                    >
-                      <div>
-                        <div>🏢 Owner #2: Metro Corporate Cabs Pune (Aamir Patel)</div>
-                        <div className="text-[10px] font-normal text-teal-700">
-                          metro@cabs.in • Separate 11-Tab Company Sheet (CMP-0002)
-                        </div>
-                      </div>
-                      <span className="text-teal-700">Open →</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleOwnerLogin(undefined, 'starlight@fleet.in', 'owner123')}
-                      className="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 font-bold text-left flex items-center justify-between"
-                    >
-                      <div>
-                        <div>✈️ Owner #3: Starlight Airport Fleet (Sameer Shaikh)</div>
-                        <div className="text-[10px] font-normal text-amber-800">
-                          starlight@fleet.in • Has Live Super Admin Payment Due Banner (CMP-0003)
-                        </div>
-                      </div>
-                      <span className="text-amber-800">Open →</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* 3. Dummy Drivers & Attached Vehicle Owners (Different Contract Types) */}
-                <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-                    3. Dummy Drivers &amp; Attached Contracts (See How App Buttons Change!)
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <button
-                      onClick={() => handleDriverLogin(undefined, '9876543210', '1234')}
-                      className="p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-950 font-bold text-left"
-                    >
-                      <div>🚛 Imran Shaikh (Company Driver)</div>
-                      <div className="text-[10px] font-normal text-blue-700">
-                        9876543210 • All 6 Buttons ON (Fuel, Repair, Pay, Toll, Papers)
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => handleDriverLogin(undefined, '9876543211', '1234')}
-                      className="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 font-bold text-left"
-                    >
-                      <div>🚗 Farhan (Attached — Pay Only)</div>
-                      <div className="text-[10px] font-normal text-amber-800">
-                        9876543211 • NO Fuel &amp; NO Repair buttons (Only Monthly Pay)
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => handleDriverLogin(undefined, '9876543212', '1234')}
-                      className="p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 font-bold text-left"
-                    >
-                      <div>🛣️ Tariq (Attached — Fuel + Toll)</div>
-                      <div className="text-[10px] font-normal text-purple-700">
-                        9876543212 • Gets Company Fuel + FASTag Toll + Monthly Pay
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => handleDriverLogin(undefined, '9876543214', '1234')}
-                      className="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-950 font-bold text-left"
-                    >
-                      <div>⛽ Zaid (Attached — Fuel + Pay)</div>
-                      <div className="text-[10px] font-normal text-indigo-700">
-                        9876543214 • Gets Company Fuel + Monthly Pay (No Toll/Repair)
-                      </div>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
         </div>
       </main>
 
-      <footer className="py-4 text-center text-xs text-slate-400">
+      <footer className="py-4 text-center text-[11px] text-slate-400">
         © {new Date().getFullYear()} NS tours &amp; travels • Android &amp; iOS Fleet App
       </footer>
     </div>
