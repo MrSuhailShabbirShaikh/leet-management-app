@@ -60,7 +60,9 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
 }) => {
   const [lang, setLang] = useState<LangCode>(() => getSavedLang());
   const [activeTab, setActiveTab] = useState<SimpleOwnerTab | null>(null);
-  const [activeQuickPanel, setActiveQuickPanel] = useState<'ON_DUTY' | 'PENDING_APPROVALS' | null>(null);
+  const [activeQuickPanel, setActiveQuickPanel] = useState<
+    'ON_DUTY' | 'PENDING_APPROVALS' | 'EXPIRING_PAPERS' | null
+  >(null);
   const [hisaabSubTab, setHisaabSubTab] = useState<'SETTLEMENTS' | 'FUEL' | 'REPAIRS' | 'PAPERS'>('SETTLEMENTS');
   const [showAddDriverForm, setShowAddDriverForm] = useState(false);
   const [showAddVehicleForm, setShowAddVehicleForm] = useState(false);
@@ -802,11 +804,16 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
 
           <button
             type="button"
-            onClick={() => {
-              setActiveTab('HISAAB_REPORTS');
-              setHisaabSubTab('PAPERS');
-            }}
-            className="p-3 sm:p-4 rounded-2xl bg-white border border-red-200 text-left flex items-center justify-between gap-2 min-w-0 hover:bg-red-50/40 transition"
+            onClick={() =>
+              setActiveQuickPanel((prev) =>
+                prev === 'EXPIRING_PAPERS' ? null : 'EXPIRING_PAPERS'
+              )
+            }
+            className={`p-3 sm:p-4 rounded-2xl bg-white border text-left flex items-center justify-between gap-2 min-w-0 transition ${
+              activeQuickPanel === 'EXPIRING_PAPERS'
+                ? 'border-red-500 ring-2 ring-red-400/25'
+                : 'border-red-200 hover:bg-red-50/40'
+            }`}
           >
             <div className="min-w-0">
               <div className="text-[11px] sm:text-xs font-medium text-red-700 truncate">Papers Expiring</div>
@@ -814,7 +821,14 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                 <NumberFlow value={expiringDocsCount} /> Alerts
               </div>
             </div>
-            <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-red-500 shrink-0" />
+            <div className="flex items-center gap-1.5 shrink-0">
+              <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-red-500" />
+              <ChevronDown
+                className={`w-4 h-4 text-red-500 transition-transform ${
+                  activeQuickPanel === 'EXPIRING_PAPERS' ? 'rotate-180' : ''
+                }`}
+              />
+            </div>
           </button>
         </div>
       </section>
@@ -1032,6 +1046,59 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* KPI QUICK PANEL 3: EXPIRING VEHICLE PAPERS */}
+        {activeQuickPanel === 'EXPIRING_PAPERS' && (
+          <section className="bg-white border border-red-200 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">
+                  Papers Expiring ({expiringDocsCount} Alerts)
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Vehicle PUC, Insurance, Permit &amp; Fitness documents requiring renewal
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveQuickPanel(null)}
+                aria-label="Minimize Papers Expiring"
+                className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+              >
+                Minimize
+              </button>
+            </div>
+
+            {expiringDocsCount === 0 ? (
+              <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 p-3 rounded-xl">
+                All vehicle documents are valid. No expiring alerts.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {(data.vehicle_documents || [])
+                  .filter((d: any) => d.alert_status !== 'VALID')
+                  .map((doc: any) => (
+                    <div
+                      key={doc.doc_id}
+                      className="p-3.5 rounded-xl bg-red-50/60 border border-red-200 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-900 truncate">
+                          {doc.registration_no} · {doc.doc_type}
+                        </div>
+                        <div className="text-[11px] text-slate-600 mt-0.5 truncate">
+                          No: {doc.document_number || '—'} · Expires: {doc.expiry_date}
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-lg bg-red-100 text-red-800 text-[11px] font-semibold shrink-0">
+                        {doc.alert_status === 'EXPIRED' ? 'Expired' : 'Expiring Soon'}
+                      </span>
+                    </div>
+                  ))}
               </div>
             )}
           </section>
