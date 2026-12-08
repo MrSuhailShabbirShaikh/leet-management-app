@@ -28,6 +28,8 @@ import {
  Search,
  Trash2,
  ChevronDown,
+ Lock,
+ Unlock,
 } from 'lucide-react';
 import { apiFetch, fileToDataUrl } from '../api';
 import {
@@ -324,20 +326,27 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
  };
 
  const handleSaveVehicleGpsLink = async (vehicleId: string, regNo: string, linkUrl: string) => {
- try {
- await apiFetch('/api/owner/gps/link', {
- method: 'POST',
- body: JSON.stringify({
- vehicle_id: vehicleId,
- letstrack_share_url: linkUrl,
- }),
- });
- playNotificationChime('SUCCESS');
- showToast(`Saved LetsTrack Live Tracking Link for ${regNo}!`);
- await loadDashboard(true);
- } catch (err: any) {
- setErrorMsg(err.message);
- }
+   try {
+     await apiFetch('/api/owner/gps/link', {
+       method: 'POST',
+       body: JSON.stringify({
+         vehicle_id: vehicleId,
+         letstrack_share_url: linkUrl,
+       }),
+     });
+     setEditingGpsLink((prev) => {
+       const next = { ...prev };
+       delete next[vehicleId];
+       return next;
+     });
+     playNotificationChime('SUCCESS');
+     showToast(`Saved LetsTrack link for ${regNo}`);
+     await loadDashboard(true);
+   } catch (err: any) {
+     const msg = err?.message || 'Failed to save LetsTrack link.';
+     setErrorMsg(msg);
+     sonnerToast.error(msg);
+   }
  };
 
  const handleDownloadCsv = (rows: Record<string, any>[], fileName: string) => {
@@ -1645,20 +1654,31 @@ export const OwnerPortal: React.FC<OwnerPortalProps> = ({
                         </a>
 
                         <button
- onClick={() =>
- handleToggleImmobilizer(
- gps.vehicle_id,
- gps.registration_no,
+                          type="button"
+                          onClick={() =>
+                            handleToggleImmobilizer(
+                              gps.vehicle_id,
+                              gps.registration_no,
                               !gps.engine_immobilized
                             )
- }
- className={`py-2.5 px-2.5 rounded-md font-semibold text-[11px] transition ${
- gps.engine_immobilized
+                          }
+                          aria-label={
+                            gps.engine_immobilized ? 'Resume engine' : 'Immobilize engine'
+                          }
+                          title={
+                            gps.engine_immobilized ? 'Resume Engine' : 'Immobilize Engine'
+                          }
+                          className={`py-2.5 px-2.5 rounded-md font-semibold text-[11px] flex items-center justify-center transition ${
+                            gps.engine_immobilized
                               ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                              : 'bg-red-100 hover:bg-red-200 text-red-800'
- }`}
+                              : 'bg-red-50 hover:bg-red-100 border border-red-200 text-red-700'
+                          }`}
                         >
-                          {gps.engine_immobilized ? '' : ''}
+                          {gps.engine_immobilized ? (
+                            <Unlock className="w-3.5 h-3.5" />
+                          ) : (
+                            <Lock className="w-3.5 h-3.5" />
+                          )}
                         </button>
                       </div>
 
