@@ -6,7 +6,7 @@ import * as fs from 'fs';
 import * as crypto from 'crypto';
 import { MultiTenantSheetsService } from './services/multiTenantSheetsService.js';
 import { FleetEngineService } from './services/fleetEngineService.js';
-import { LetsTrackGpsService } from './services/letstrackGpsService.js';
+import { LetsTrackGpsService, isValidLetsTrackUrl } from './services/letstrackGpsService.js';
 import { CONTRACT_PRESETS, COMPANY_WORKBOOK_TABS } from './config/saasSchema.js';
 
 const PORT = Number(process.env.PORT || 8090);
@@ -652,7 +652,13 @@ async function startServer() {
     const vehicles = wb.tabs['Vehicle_Master'] || [];
     const target = vehicles.find((v) => v.vehicle_id === vehicle_id);
     if (!target) return reply.code(404).send({ error: 'Vehicle not found' });
-    target.letstrack_share_url = String(letstrack_share_url || '').trim();
+    const cleanedUrl = String(letstrack_share_url || '').trim();
+    if (cleanedUrl && !isValidLetsTrackUrl(cleanedUrl)) {
+      return reply.code(400).send({
+        error: 'Please enter a valid LetsTrack ShareWebLink URL (must be a letstrack.com link).',
+      });
+    }
+    target.letstrack_share_url = cleanedUrl;
     wb.tabs['Vehicle_Master'] = vehicles;
     sheetsService.saveCompanyWorkbook(auth.company_id, wb, 'Vehicle_Master');
     return { vehicle: target };

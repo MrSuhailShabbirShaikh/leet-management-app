@@ -32,6 +32,21 @@ export interface LetsTrackVehicleTelemetry {
 const DEFAULT_USER_LETSTRACK_LINK =
   'https://track-classic.letstrack.com/ShareWebLink.aspx?c=1&gid=D7ABA1BF-75E7-4ABE-BA79-C5095F0A894A&eml=N';
 
+export function isValidLetsTrackUrl(rawUrl: string): boolean {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase();
+    return (
+      (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+      (host === 'letstrack.com' || host.endsWith('.letstrack.com'))
+    );
+  } catch {
+    return false;
+  }
+}
+
 interface CachedShareParams {
   DvLst: string;
   FrmUid: string;
@@ -198,6 +213,19 @@ export class LetsTrackGpsService {
 
     const now = new Date().toISOString();
 
+    // Auto-heal any invalid/non-LetsTrack URL saved in Vehicle_Master (e.g. accidental test URL)
+    let healedLinks = false;
+    vehicles.forEach((v, idx) => {
+      if (v.letstrack_share_url && !isValidLetsTrackUrl(v.letstrack_share_url)) {
+        v.letstrack_share_url = idx === 0 ? DEFAULT_USER_LETSTRACK_LINK : '';
+        healedLinks = true;
+      }
+    });
+    if (healedLinks) {
+      wb.tabs['Vehicle_Master'] = vehicles;
+      this.sheetsService.saveCompanyWorkbook(companyId, wb, 'Vehicle_Master');
+    }
+
     const telemetryList: LetsTrackVehicleTelemetry[] = await Promise.all(
       vehicles.map(async (v, idx) => {
         const assignedDriver = contracts.find(
@@ -208,7 +236,10 @@ export class LetsTrackGpsService {
         const override = this.vehicleOverrides.get(`${companyId}_${v.vehicle_id}`) || {};
         const isImmobilized = Boolean(override.engine_immobilized);
 
-        const vehicleShareUrl = v.letstrack_share_url || (idx === 0 ? DEFAULT_USER_LETSTRACK_LINK : '');
+        const rawSavedUrl = isValidLetsTrackUrl(v.letstrack_share_url)
+          ? String(v.letstrack_share_url).trim()
+          : '';
+        const vehicleShareUrl = rawSavedUrl || (idx === 0 ? DEFAULT_USER_LETSTRACK_LINK : '');
 
         // Check if this vehicle has a real live LetsTrack ShareWebLink
         let realRecord: any = null;
