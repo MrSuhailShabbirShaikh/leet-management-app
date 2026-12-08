@@ -30,7 +30,8 @@ export interface LetsTrackVehicleTelemetry {
 }
 
 const DEFAULT_USER_LETSTRACK_LINK =
-  'https://track-classic.letstrack.com/ShareWebLink.aspx?c=1&gid=D7ABA1BF-75E7-4ABE-BA79-C5095F0A894A&eml=N';
+  'https://track-classic.letstrack.com/ShareWebLink.aspx?c=1&gid=ED2A5D26-BE30-4311-A9CF-ADF30B0B2686&eml=N';
+const LEGACY_LETSTRACK_GID = 'D7ABA1BF-75E7-4ABE-BA79-C5095F0A894A';
 
 export function isValidLetsTrackUrl(rawUrl: string): boolean {
   const trimmed = String(rawUrl || '').trim();
@@ -104,7 +105,7 @@ export class LetsTrackGpsService {
   private vehicleOverrides: Map<string, Partial<LetsTrackVehicleTelemetry>> = new Map();
   private shareLinkParamCache: Map<string, CachedShareParams> = new Map([
     [
-      'D7ABA1BF-75E7-4ABE-BA79-C5095F0A894A',
+      'ED2A5D26-BE30-4311-A9CF-ADF30B0B2686',
       { DvLst: '173897', FrmUid: '461941' },
     ],
   ]);
@@ -213,10 +214,12 @@ export class LetsTrackGpsService {
 
     const now = new Date().toISOString();
 
-    // Auto-heal any invalid/non-LetsTrack URL saved in Vehicle_Master (e.g. accidental test URL)
+    // Auto-heal any invalid/non-LetsTrack URL or legacy expired GID saved in Vehicle_Master
     let healedLinks = false;
     vehicles.forEach((v, idx) => {
-      if (v.letstrack_share_url && !isValidLetsTrackUrl(v.letstrack_share_url)) {
+      const savedUrl = String(v.letstrack_share_url || '');
+      const isLegacy = savedUrl.toUpperCase().includes(LEGACY_LETSTRACK_GID);
+      if (savedUrl && (!isValidLetsTrackUrl(savedUrl) || isLegacy)) {
         v.letstrack_share_url = idx === 0 ? DEFAULT_USER_LETSTRACK_LINK : '';
         healedLinks = true;
       }
@@ -302,7 +305,7 @@ export class LetsTrackGpsService {
             last_ping_at: realRecord.RecvTime || now,
             google_maps_url: `https://www.google.com/maps?q=${lat},${lng}`,
             letstrack_share_url: vehicleShareUrl || DEFAULT_USER_LETSTRACK_LINK,
-            letstrack_gid: gidMatch ? gidMatch[1] : 'D7ABA1BF-75E7-4ABE-BA79-C5095F0A894A',
+            letstrack_gid: gidMatch ? gidMatch[1] : 'ED2A5D26-BE30-4311-A9CF-ADF30B0B2686',
           };
         }
 
@@ -343,7 +346,7 @@ export class LetsTrackGpsService {
           last_ping_at: now,
           google_maps_url: `https://www.google.com/maps?q=${lat},${lng}`,
           letstrack_share_url: DEFAULT_USER_LETSTRACK_LINK,
-          letstrack_gid: 'D7ABA1BF-75E7-4ABE-BA79-C5095F0A894A',
+          letstrack_gid: 'ED2A5D26-BE30-4311-A9CF-ADF30B0B2686',
         };
       })
     );
